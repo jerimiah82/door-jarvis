@@ -1,0 +1,1783 @@
+{
+ "name": "Door Jarvis knowledge pack",
+ "version": 1,
+ "categories": {
+  "words": "Everyday & Academic Words",
+  "slang": "Slang & Everyday Speech",
+  "engineering": "Aerospace, Physics & Engineering Terms",
+  "nuance": "Tone / Nuance / Connotation Pairs"
+ },
+ "entries": [
+  {
+   "term": "meticulous",
+   "category": "words",
+   "definition": "Extremely careful and precise about small details.",
+   "connotation": "positive (formal)",
+   "example": "Her meticulous notes made the lab report easy to check."
+  },
+  {
+   "term": "diligent",
+   "category": "words",
+   "definition": "Showing steady, careful effort in work.",
+   "connotation": "positive",
+   "example": "He was diligent about studying every night."
+  },
+  {
+   "term": "resilient",
+   "category": "words",
+   "definition": "Able to recover quickly after difficulty or stress.",
+   "connotation": "positive",
+   "example": "The resilient rover kept working after the dust storm."
+  },
+  {
+   "term": "candid",
+   "category": "words",
+   "definition": "Honest and direct, even when it is uncomfortable.",
+   "connotation": "positive to neutral",
+   "example": "She gave a candid review of my first video."
+  },
+  {
+   "term": "pragmatic",
+   "category": "words",
+   "definition": "Focused on what actually works rather than theory alone.",
+   "connotation": "neutral to positive",
+   "example": "A pragmatic plan starts with the parts you can afford."
+  },
+  {
+   "term": "ambiguous",
+   "category": "words",
+   "definition": "Open to more than one meaning; unclear.",
+   "connotation": "neutral, sometimes negative",
+   "example": "The ambiguous instructions confused the class."
+  },
+  {
+   "term": "eloquent",
+   "category": "words",
+   "definition": "Fluent, clear, and persuasive in speaking or writing.",
+   "connotation": "positive",
+   "example": "His eloquent essay won the scholarship."
+  },
+  {
+   "term": "concise",
+   "category": "words",
+   "definition": "Saying a lot in few words, with nothing wasted.",
+   "connotation": "positive",
+   "example": "Keep the abstract concise: three sentences."
+  },
+  {
+   "term": "verbose",
+   "category": "words",
+   "definition": "Using more words than needed.",
+   "connotation": "negative",
+   "example": "The verbose email buried the actual question."
+  },
+  {
+   "term": "obsolete",
+   "category": "words",
+   "definition": "No longer used or needed because something newer replaced it.",
+   "connotation": "neutral to negative",
+   "example": "Floppy disks are obsolete."
+  },
+  {
+   "term": "innovate",
+   "category": "words",
+   "definition": "To introduce new ideas, methods, or products.",
+   "connotation": "positive",
+   "example": "They innovated a lighter wing design."
+  },
+  {
+   "term": "scrutinize",
+   "category": "words",
+   "definition": "To examine something very closely.",
+   "connotation": "neutral",
+   "example": "The judges scrutinized every line of code."
+  },
+  {
+   "term": "inevitable",
+   "category": "words",
+   "definition": "Certain to happen; impossible to avoid.",
+   "connotation": "neutral",
+   "example": "With that trajectory, impact was inevitable."
+  },
+  {
+   "term": "arbitrary",
+   "category": "words",
+   "definition": "Based on random choice or personal whim, not a rule or reason.",
+   "connotation": "often negative",
+   "example": "The deadline felt arbitrary."
+  },
+  {
+   "term": "coherent",
+   "category": "words",
+   "definition": "Logical and consistent; easy to follow.",
+   "connotation": "positive",
+   "example": "Her argument was coherent from start to finish."
+  },
+  {
+   "term": "feasible",
+   "category": "words",
+   "definition": "Possible to do successfully.",
+   "connotation": "neutral to positive",
+   "example": "A weekend build is feasible with these parts."
+  },
+  {
+   "term": "plausible",
+   "category": "words",
+   "definition": "Seeming reasonable or believable.",
+   "connotation": "neutral",
+   "example": "That is a plausible explanation for the glitch."
+  },
+  {
+   "term": "profound",
+   "category": "words",
+   "definition": "Very deep or intense, often about ideas or feelings.",
+   "connotation": "positive to neutral",
+   "example": "The documentary had a profound effect on him."
+  },
+  {
+   "term": "subtle",
+   "category": "words",
+   "definition": "Not obvious; delicate or understated.",
+   "connotation": "neutral",
+   "example": "There is a subtle difference between the two sensors."
+  },
+  {
+   "term": "tedious",
+   "category": "words",
+   "definition": "Long, slow, and boring.",
+   "connotation": "negative",
+   "example": "Labeling a thousand photos was tedious."
+  },
+  {
+   "term": "trivial",
+   "category": "words",
+   "definition": "Of little importance.",
+   "connotation": "negative to neutral",
+   "example": "Fixing the typo was trivial."
+  },
+  {
+   "term": "vital",
+   "category": "words",
+   "definition": "Absolutely necessary; extremely important.",
+   "connotation": "positive",
+   "example": "Testing is vital before launch."
+  },
+  {
+   "term": "adequate",
+   "category": "words",
+   "definition": "Enough for the purpose, but not impressive.",
+   "connotation": "neutral",
+   "example": "The lighting was adequate, not great."
+  },
+  {
+   "term": "scarce",
+   "category": "words",
+   "definition": "Rare or in short supply.",
+   "connotation": "neutral to negative",
+   "example": "Good soldering irons were scarce that week."
+  },
+  {
+   "term": "abundant",
+   "category": "words",
+   "definition": "Existing in large amounts.",
+   "connotation": "positive",
+   "example": "Abundant data made the model more accurate."
+  },
+  {
+   "term": "reluctant",
+   "category": "words",
+   "definition": "Unwilling or hesitant.",
+   "connotation": "neutral",
+   "example": "He was reluctant to show the unfinished project."
+  },
+  {
+   "term": "eager",
+   "category": "words",
+   "definition": "Very keen and excited to do something.",
+   "connotation": "positive",
+   "example": "She was eager to start the build."
+  },
+  {
+   "term": "skeptical",
+   "category": "words",
+   "definition": "Doubting; not easily convinced without evidence.",
+   "connotation": "neutral",
+   "example": "Scientists stay skeptical until results are repeated."
+  },
+  {
+   "term": "cynical",
+   "category": "words",
+   "definition": "Believing people are motivated mainly by selfishness.",
+   "connotation": "negative",
+   "example": "A cynical comment dismissed everyone's effort."
+  },
+  {
+   "term": "optimistic",
+   "category": "words",
+   "definition": "Expecting good outcomes.",
+   "connotation": "positive",
+   "example": "I'm optimistic the launch will go well."
+  },
+  {
+   "term": "pessimistic",
+   "category": "words",
+   "definition": "Expecting bad outcomes.",
+   "connotation": "negative",
+   "example": "Don't be pessimistic before you even try."
+  },
+  {
+   "term": "benevolent",
+   "category": "words",
+   "definition": "Kind and wanting to help others.",
+   "connotation": "positive (formal)",
+   "example": "The benevolent donor funded the robotics club."
+  },
+  {
+   "term": "hostile",
+   "category": "words",
+   "definition": "Unfriendly or aggressive.",
+   "connotation": "negative",
+   "example": "The hostile comments section wore him down."
+  },
+  {
+   "term": "genuine",
+   "category": "words",
+   "definition": "Real and sincere; not fake.",
+   "connotation": "positive",
+   "example": "Her apology felt genuine."
+  },
+  {
+   "term": "superficial",
+   "category": "words",
+   "definition": "Only on the surface; not deep or thorough.",
+   "connotation": "negative",
+   "example": "A superficial check missed the loose wire."
+  },
+  {
+   "term": "rigorous",
+   "category": "words",
+   "definition": "Extremely thorough and careful.",
+   "connotation": "positive",
+   "example": "Rigorous testing caught the bug early."
+  },
+  {
+   "term": "robust",
+   "category": "words",
+   "definition": "Strong and able to handle stress or failure.",
+   "connotation": "positive",
+   "example": "The robust design survived the drop test."
+  },
+  {
+   "term": "fragile",
+   "category": "words",
+   "definition": "Easily broken or damaged.",
+   "connotation": "neutral to negative",
+   "example": "The camera ribbon cable is fragile."
+  },
+  {
+   "term": "versatile",
+   "category": "words",
+   "definition": "Able to adapt to many different uses.",
+   "connotation": "positive",
+   "example": "Python is a versatile language."
+  },
+  {
+   "term": "mundane",
+   "category": "words",
+   "definition": "Ordinary and dull.",
+   "connotation": "negative to neutral",
+   "example": "Even mundane chores count as tasks."
+  },
+  {
+   "term": "novel",
+   "category": "words",
+   "definition": "New and original.",
+   "connotation": "positive",
+   "example": "A novel approach to the door sensor."
+  },
+  {
+   "term": "obscure",
+   "category": "words",
+   "definition": "Not well known, or hard to understand.",
+   "connotation": "neutral",
+   "example": "He quoted an obscure poem."
+  },
+  {
+   "term": "lucid",
+   "category": "words",
+   "definition": "Clear and easy to understand.",
+   "connotation": "positive",
+   "example": "The lucid explanation finally made backprop click."
+  },
+  {
+   "term": "implicit",
+   "category": "words",
+   "definition": "Suggested but not stated directly.",
+   "connotation": "neutral",
+   "example": "There was an implicit promise to help."
+  },
+  {
+   "term": "explicit",
+   "category": "words",
+   "definition": "Stated clearly and directly.",
+   "connotation": "neutral",
+   "example": "Give explicit steps so nobody guesses."
+  },
+  {
+   "term": "inherent",
+   "category": "words",
+   "definition": "Existing as a natural, built-in part of something.",
+   "connotation": "neutral",
+   "example": "Noise is inherent in cheap sensors."
+  },
+  {
+   "term": "spontaneous",
+   "category": "words",
+   "definition": "Happening naturally, without planning.",
+   "connotation": "neutral to positive",
+   "example": "The spontaneous jam session was the best part."
+  },
+  {
+   "term": "deliberate",
+   "category": "words",
+   "definition": "Done on purpose and carefully.",
+   "connotation": "neutral",
+   "example": "It was a deliberate choice to keep the code simple."
+  },
+  {
+   "term": "tentative",
+   "category": "words",
+   "definition": "Not certain or fixed; hesitant.",
+   "connotation": "neutral",
+   "example": "We set a tentative launch date."
+  },
+  {
+   "term": "definitive",
+   "category": "words",
+   "definition": "Final, conclusive, and authoritative.",
+   "connotation": "positive",
+   "example": "The definitive test proved the fix worked."
+  },
+  {
+   "term": "comprehensive",
+   "category": "words",
+   "definition": "Complete; covering everything needed.",
+   "connotation": "positive",
+   "example": "A comprehensive checklist prevents missed parts."
+  },
+  {
+   "term": "rudimentary",
+   "category": "words",
+   "definition": "Basic and not very developed.",
+   "connotation": "neutral to negative",
+   "example": "He had only rudimentary soldering skills."
+  },
+  {
+   "term": "proficient",
+   "category": "words",
+   "definition": "Skilled and competent.",
+   "connotation": "positive",
+   "example": "She is proficient in Python."
+  },
+  {
+   "term": "novice",
+   "category": "words",
+   "definition": "A beginner.",
+   "connotation": "neutral",
+   "example": "As a novice, he followed the wiring guide closely."
+  },
+  {
+   "term": "adept",
+   "category": "words",
+   "definition": "Very skilled.",
+   "connotation": "positive",
+   "example": "He became adept at debugging."
+  },
+  {
+   "term": "complacent",
+   "category": "words",
+   "definition": "Too satisfied with yourself to notice problems.",
+   "connotation": "negative",
+   "example": "Being complacent about testing led to the crash."
+  },
+  {
+   "term": "apathetic",
+   "category": "words",
+   "definition": "Showing no interest or concern.",
+   "connotation": "negative",
+   "example": "The apathetic response surprised the team."
+  },
+  {
+   "term": "indifferent",
+   "category": "words",
+   "definition": "Not caring one way or the other.",
+   "connotation": "neutral to negative",
+   "example": "He seemed indifferent to the result."
+  },
+  {
+   "term": "empathetic",
+   "category": "words",
+   "definition": "Able to understand and share others' feelings.",
+   "connotation": "positive",
+   "example": "An empathetic friend listened without judging."
+  },
+  {
+   "term": "humble",
+   "category": "words",
+   "definition": "Not proud; modest about achievements.",
+   "connotation": "positive",
+   "example": "He stayed humble after winning."
+  },
+  {
+   "term": "arrogant",
+   "category": "words",
+   "definition": "Too proud, acting superior to others.",
+   "connotation": "negative",
+   "example": "The arrogant reply shut down the discussion."
+  },
+  {
+   "term": "assertive",
+   "category": "words",
+   "definition": "Confidently stating your views without being aggressive.",
+   "connotation": "positive",
+   "example": "Be assertive about your idea in the meeting."
+  },
+  {
+   "term": "passive",
+   "category": "words",
+   "definition": "Accepting things without acting or resisting.",
+   "connotation": "neutral to negative",
+   "example": "A passive approach let the deadline slip."
+  },
+  {
+   "term": "bold",
+   "category": "words",
+   "definition": "Willing to take risks; daring.",
+   "connotation": "positive",
+   "example": "A bold design choice made the video stand out."
+  },
+  {
+   "term": "reckless",
+   "category": "words",
+   "definition": "Acting without thinking about danger.",
+   "connotation": "negative",
+   "example": "Reckless wiring can short the board."
+  },
+  {
+   "term": "cautious",
+   "category": "words",
+   "definition": "Careful to avoid problems or danger.",
+   "connotation": "neutral to positive",
+   "example": "Be cautious with the power supply polarity."
+  },
+  {
+   "term": "prudent",
+   "category": "words",
+   "definition": "Wise and careful about the future.",
+   "connotation": "positive (formal)",
+   "example": "Saving for parts was a prudent choice."
+  },
+  {
+   "term": "frugal",
+   "category": "words",
+   "definition": "Careful with money; avoiding waste.",
+   "connotation": "positive",
+   "example": "A frugal build reused old parts."
+  },
+  {
+   "term": "thrifty",
+   "category": "words",
+   "definition": "Good at saving money and using resources wisely.",
+   "connotation": "positive",
+   "example": "Her thrifty shopping kept the budget low."
+  },
+  {
+   "term": "generous",
+   "category": "words",
+   "definition": "Willing to give more than expected.",
+   "connotation": "positive",
+   "example": "He was generous with his time helping others."
+  },
+  {
+   "term": "stingy",
+   "category": "words",
+   "definition": "Unwilling to spend or share.",
+   "connotation": "negative",
+   "example": "Don't be stingy with the solder; a cold joint fails."
+  },
+  {
+   "term": "curious",
+   "category": "words",
+   "definition": "Eager to know or learn.",
+   "connotation": "positive",
+   "example": "Curious kids ask the best questions."
+  },
+  {
+   "term": "nosy",
+   "category": "words",
+   "definition": "Too interested in other people's private business.",
+   "connotation": "negative",
+   "example": "Reading someone's messages is nosy."
+  },
+  {
+   "term": "persistent",
+   "category": "words",
+   "definition": "Continuing firmly despite difficulty.",
+   "connotation": "positive",
+   "example": "Persistent debugging finally fixed it."
+  },
+  {
+   "term": "stubborn",
+   "category": "words",
+   "definition": "Refusing to change despite good reasons.",
+   "connotation": "negative",
+   "example": "The stubborn bug ignored every restart."
+  },
+  {
+   "term": "confident",
+   "category": "words",
+   "definition": "Sure of yourself and your abilities.",
+   "connotation": "positive",
+   "example": "She gave a confident presentation."
+  },
+  {
+   "term": "anxious",
+   "category": "words",
+   "definition": "Worried or nervous.",
+   "connotation": "negative",
+   "example": "He felt anxious before posting the video."
+  },
+  {
+   "term": "serene",
+   "category": "words",
+   "definition": "Calm and peaceful.",
+   "connotation": "positive",
+   "example": "The lake was serene at sunrise."
+  },
+  {
+   "term": "chaotic",
+   "category": "words",
+   "definition": "Completely disorganized or confusing.",
+   "connotation": "negative",
+   "example": "The chaotic desk hid the missing jumper."
+  },
+  {
+   "term": "orderly",
+   "category": "words",
+   "definition": "Neat and well arranged.",
+   "connotation": "positive",
+   "example": "An orderly workspace speeds up building."
+  },
+  {
+   "term": "locked in",
+   "category": "slang",
+   "definition": "Fully focused and committed to a goal, with no distractions.",
+   "connotation": "positive, casual",
+   "example": "I've been locked in on this build all weekend."
+  },
+  {
+   "term": "bet",
+   "category": "slang",
+   "definition": "Okay, sure, or agreed; also used to accept a challenge.",
+   "connotation": "positive to neutral, casual",
+   "example": "Can you send the files? Bet."
+  },
+  {
+   "term": "cap",
+   "category": "slang",
+   "definition": "A lie.",
+   "connotation": "negative, casual",
+   "example": "You finished it in five minutes? That's cap."
+  },
+  {
+   "term": "no cap",
+   "category": "slang",
+   "definition": "No lie; seriously; for real.",
+   "connotation": "positive to neutral, casual",
+   "example": "No cap, that was the best video you've made."
+  },
+  {
+   "term": "cooked",
+   "category": "slang",
+   "definition": "In trouble, exhausted, or doomed; also, for food, done.",
+   "connotation": "usually negative, casual",
+   "example": "I didn't study for the quiz. I'm cooked."
+  },
+  {
+   "term": "valid",
+   "category": "slang",
+   "definition": "Good, acceptable, or worthy of respect.",
+   "connotation": "positive, casual",
+   "example": "That thumbnail is valid."
+  },
+  {
+   "term": "lowkey",
+   "category": "slang",
+   "definition": "Somewhat, quietly, or secretly.",
+   "connotation": "neutral, casual",
+   "example": "I lowkey want to rebuild the whole thing."
+  },
+  {
+   "term": "highkey",
+   "category": "slang",
+   "definition": "Very much; openly.",
+   "connotation": "neutral, casual",
+   "example": "I'm highkey excited for launch day."
+  },
+  {
+   "term": "clutch",
+   "category": "slang",
+   "definition": "Coming through at a critical moment; very helpful.",
+   "connotation": "positive, casual",
+   "example": "Bringing the spare battery was clutch."
+  },
+  {
+   "term": "mid",
+   "category": "slang",
+   "definition": "Mediocre; average or disappointing.",
+   "connotation": "negative, casual",
+   "example": "The sequel was mid."
+  },
+  {
+   "term": "fire",
+   "category": "slang",
+   "definition": "Excellent; amazing.",
+   "connotation": "positive, casual",
+   "example": "That guitar solo is fire."
+  },
+  {
+   "term": "bussin",
+   "category": "slang",
+   "definition": "Extremely good, especially food.",
+   "connotation": "positive, casual",
+   "example": "These tacos are bussin."
+  },
+  {
+   "term": "bussing",
+   "category": "slang",
+   "definition": "Same as bussin: extremely good.",
+   "connotation": "positive, casual",
+   "example": "The soundtrack is bussing."
+  },
+  {
+   "term": "ghost",
+   "category": "slang",
+   "definition": "To suddenly stop responding to someone.",
+   "connotation": "negative, casual",
+   "example": "He ghosted the group project."
+  },
+  {
+   "term": "ghosted",
+   "category": "slang",
+   "definition": "Was suddenly ignored by someone who stopped replying.",
+   "connotation": "negative, casual",
+   "example": "I got ghosted after the interview."
+  },
+  {
+   "term": "flex",
+   "category": "slang",
+   "definition": "To show off.",
+   "connotation": "can be playful or negative, casual",
+   "example": "Posting the finished rocket was a flex."
+  },
+  {
+   "term": "grind",
+   "category": "slang",
+   "definition": "To work hard and consistently.",
+   "connotation": "positive to neutral, casual",
+   "example": "Back to the grind on the essay."
+  },
+  {
+   "term": "grinding",
+   "category": "slang",
+   "definition": "Working hard over a long stretch.",
+   "connotation": "positive to neutral, casual",
+   "example": "She's been grinding on the code all week."
+  },
+  {
+   "term": "vibe",
+   "category": "slang",
+   "definition": "The mood or feeling of a person, place, or thing.",
+   "connotation": "neutral, casual",
+   "example": "This playlist has a chill vibe."
+  },
+  {
+   "term": "vibing",
+   "category": "slang",
+   "definition": "Relaxing and enjoying the mood.",
+   "connotation": "positive, casual",
+   "example": "Just vibing to Mac DeMarco."
+  },
+  {
+   "term": "slay",
+   "category": "slang",
+   "definition": "To do something extremely well.",
+   "connotation": "positive, casual",
+   "example": "You slayed that presentation."
+  },
+  {
+   "term": "rizz",
+   "category": "slang",
+   "definition": "Charm or skill at flirting.",
+   "connotation": "positive, casual",
+   "example": "He's got rizz."
+  },
+  {
+   "term": "sus",
+   "category": "slang",
+   "definition": "Suspicious or questionable.",
+   "connotation": "negative, casual",
+   "example": "That download link looks sus."
+  },
+  {
+   "term": "salty",
+   "category": "slang",
+   "definition": "Bitter, annoyed, or upset, often about losing.",
+   "connotation": "negative, casual",
+   "example": "Don't get salty over one loss."
+  },
+  {
+   "term": "tea",
+   "category": "slang",
+   "definition": "Gossip or interesting news.",
+   "connotation": "neutral, casual",
+   "example": "Spill the tea, what happened?"
+  },
+  {
+   "term": "spill the tea",
+   "category": "slang",
+   "definition": "Share the gossip.",
+   "connotation": "neutral, casual",
+   "example": "Come on, spill the tea."
+  },
+  {
+   "term": "shade",
+   "category": "slang",
+   "definition": "A subtle insult or disrespect.",
+   "connotation": "negative, casual",
+   "example": "That comment threw shade at the design."
+  },
+  {
+   "term": "lit",
+   "category": "slang",
+   "definition": "Exciting, fun, or excellent.",
+   "connotation": "positive, casual",
+   "example": "The launch party was lit."
+  },
+  {
+   "term": "savage",
+   "category": "slang",
+   "definition": "Brutally honest, harsh, or impressively bold.",
+   "connotation": "can be admiring or negative, casual",
+   "example": "That comeback was savage."
+  },
+  {
+   "term": "extra",
+   "category": "slang",
+   "definition": "Over the top; more dramatic than needed.",
+   "connotation": "often negative, sometimes playful",
+   "example": "The intro animation was a little extra."
+  },
+  {
+   "term": "basic",
+   "category": "slang",
+   "definition": "Unoriginal; following mainstream trends.",
+   "connotation": "negative, casual",
+   "example": "Calling someone's taste basic is an insult."
+  },
+  {
+   "term": "stan",
+   "category": "slang",
+   "definition": "To be a very enthusiastic fan; also, such a fan.",
+   "connotation": "positive, casual",
+   "example": "I stan that band."
+  },
+  {
+   "term": "simp",
+   "category": "slang",
+   "definition": "Someone who does too much to impress a person they like.",
+   "connotation": "negative, mocking, casual",
+   "example": "They called him a simp for buying all the merch."
+  },
+  {
+   "term": "drip",
+   "category": "slang",
+   "definition": "Stylish clothing or appearance.",
+   "connotation": "positive, casual",
+   "example": "His jacket has drip."
+  },
+  {
+   "term": "glow up",
+   "category": "slang",
+   "definition": "A big improvement in looks, skills, or life.",
+   "connotation": "positive, casual",
+   "example": "The channel had a glow up after the new camera."
+  },
+  {
+   "term": "goat",
+   "category": "slang",
+   "definition": "Greatest of all time (G.O.A.T.).",
+   "connotation": "very positive, casual",
+   "example": "That engineer is the goat."
+  },
+  {
+   "term": "w",
+   "category": "slang",
+   "definition": "A win or a good outcome.",
+   "connotation": "positive, casual",
+   "example": "Finishing early is a W."
+  },
+  {
+   "term": "l",
+   "category": "slang",
+   "definition": "A loss or a bad outcome.",
+   "connotation": "negative, casual",
+   "example": "Missing the bus was an L."
+  },
+  {
+   "term": "ratio",
+   "category": "slang",
+   "definition": "Getting far more replies than likes, meaning people disagree.",
+   "connotation": "negative, casual",
+   "example": "That take got ratioed."
+  },
+  {
+   "term": "based",
+   "category": "slang",
+   "definition": "Admirably true to oneself; confident in an opinion despite others.",
+   "connotation": "positive, casual",
+   "example": "Standing up for your idea was based."
+  },
+  {
+   "term": "cringe",
+   "category": "slang",
+   "definition": "Embarrassing or awkward.",
+   "connotation": "negative, casual",
+   "example": "My first voiceover is so cringe."
+  },
+  {
+   "term": "yeet",
+   "category": "slang",
+   "definition": "To throw something hard or carelessly; also an exclamation of excitement.",
+   "connotation": "playful, casual",
+   "example": "He yeeted the paper ball into the bin."
+  },
+  {
+   "term": "vibe check",
+   "category": "slang",
+   "definition": "A judgment of someone's mood or energy.",
+   "connotation": "neutral, casual",
+   "example": "Quick vibe check: are we still filming today?"
+  },
+  {
+   "term": "it's giving",
+   "category": "slang",
+   "definition": "It gives off a certain feeling or style.",
+   "connotation": "neutral, casual",
+   "example": "It's giving sci-fi movie."
+  },
+  {
+   "term": "main character",
+   "category": "slang",
+   "definition": "Acting as if you're the star of the story; confident.",
+   "connotation": "usually positive, playful",
+   "example": "Walking into finals with main character energy."
+  },
+  {
+   "term": "rent free",
+   "category": "slang",
+   "definition": "Stuck in someone's mind.",
+   "connotation": "neutral, casual",
+   "example": "That song lives in my head rent free."
+  },
+  {
+   "term": "touch grass",
+   "category": "slang",
+   "definition": "Go outside and reconnect with real life.",
+   "connotation": "teasing, casual",
+   "example": "You've been editing for ten hours. Touch grass."
+  },
+  {
+   "term": "npc",
+   "category": "slang",
+   "definition": "Someone acting robotic, boring, or without original thought.",
+   "connotation": "negative, casual",
+   "example": "Don't be an NPC, share your own idea."
+  },
+  {
+   "term": "ate",
+   "category": "slang",
+   "definition": "Did something extremely well.",
+   "connotation": "positive, casual",
+   "example": "She ate that solo."
+  },
+  {
+   "term": "understood the assignment",
+   "category": "slang",
+   "definition": "Did exactly what was needed, and did it well.",
+   "connotation": "positive, casual",
+   "example": "The costume understood the assignment."
+  },
+  {
+   "term": "hits different",
+   "category": "slang",
+   "definition": "Feels uniquely good or meaningful.",
+   "connotation": "positive, casual",
+   "example": "Listening to this album at night hits different."
+  },
+  {
+   "term": "sending me",
+   "category": "slang",
+   "definition": "Making me laugh a lot.",
+   "connotation": "positive, casual",
+   "example": "That blooper is sending me."
+  },
+  {
+   "term": "slaps",
+   "category": "slang",
+   "definition": "Is excellent, especially music.",
+   "connotation": "positive, casual",
+   "example": "This beat slaps."
+  },
+  {
+   "term": "goated",
+   "category": "slang",
+   "definition": "Being the greatest; excellent.",
+   "connotation": "positive, casual",
+   "example": "That tutorial is goated."
+  },
+  {
+   "term": "bop",
+   "category": "slang",
+   "definition": "A good song.",
+   "connotation": "positive, casual",
+   "example": "This track is a bop."
+  },
+  {
+   "term": "mood",
+   "category": "slang",
+   "definition": "Something very relatable.",
+   "connotation": "neutral, casual",
+   "example": "Forgetting your charger is a mood."
+  },
+  {
+   "term": "big yikes",
+   "category": "slang",
+   "definition": "An expression of strong embarrassment or discomfort.",
+   "connotation": "negative, casual",
+   "example": "The demo crashed on stage. Big yikes."
+  },
+  {
+   "term": "oof",
+   "category": "slang",
+   "definition": "An expression of sympathy or awkwardness.",
+   "connotation": "neutral, casual",
+   "example": "Oof, that's a rough grade."
+  },
+  {
+   "term": "fam",
+   "category": "slang",
+   "definition": "Close friends; also a friendly way to address someone.",
+   "connotation": "positive, casual",
+   "example": "Thanks for the help, fam."
+  },
+  {
+   "term": "bro",
+   "category": "slang",
+   "definition": "A friend; casual address.",
+   "connotation": "neutral, casual",
+   "example": "Bro, look at this circuit."
+  },
+  {
+   "term": "dope",
+   "category": "slang",
+   "definition": "Cool or excellent.",
+   "connotation": "positive, casual",
+   "example": "That rocket design is dope."
+  },
+  {
+   "term": "sick",
+   "category": "slang",
+   "definition": "Awesome.",
+   "connotation": "positive, casual",
+   "example": "Sick build!"
+  },
+  {
+   "term": "hype",
+   "category": "slang",
+   "definition": "Excitement; or to promote enthusiastically.",
+   "connotation": "positive, casual",
+   "example": "The trailer got everyone hyped."
+  },
+  {
+   "term": "hyped",
+   "category": "slang",
+   "definition": "Very excited.",
+   "connotation": "positive, casual",
+   "example": "I'm hyped for the launch."
+  },
+  {
+   "term": "chill",
+   "category": "slang",
+   "definition": "Relaxed; or to relax.",
+   "connotation": "positive, casual",
+   "example": "Let's just chill and watch a movie."
+  },
+  {
+   "term": "sketch",
+   "category": "slang",
+   "definition": "Suspicious or unsafe.",
+   "connotation": "negative, casual",
+   "example": "That alley seems sketch."
+  },
+  {
+   "term": "sketchy",
+   "category": "slang",
+   "definition": "Suspicious, unreliable, or unsafe.",
+   "connotation": "negative, casual",
+   "example": "A sketchy adapter can fry the board."
+  },
+  {
+   "term": "legit",
+   "category": "slang",
+   "definition": "Genuine, real, or impressive.",
+   "connotation": "positive, casual",
+   "example": "That fix legit worked."
+  },
+  {
+   "term": "snatched",
+   "category": "slang",
+   "definition": "Looking extremely good; on point.",
+   "connotation": "positive, casual",
+   "example": "The edit is snatched."
+  },
+  {
+   "term": "periodt",
+   "category": "slang",
+   "definition": "Emphatic version of \"period\": end of discussion.",
+   "connotation": "emphatic, casual",
+   "example": "Best episode, periodt."
+  },
+  {
+   "term": "say less",
+   "category": "slang",
+   "definition": "Understood; I'll do it, no more explanation needed.",
+   "connotation": "positive, casual",
+   "example": "Help me film at six? Say less."
+  },
+  {
+   "term": "delta-v",
+   "category": "engineering",
+   "definition": "The change in velocity a spacecraft can achieve, set by its propellant and engine efficiency. Measured in m/s.",
+   "connotation": "technical; measures a mission's maneuver budget",
+   "example": "Reaching low Earth orbit takes roughly 9.4 km/s of delta-v including losses."
+  },
+  {
+   "term": "thrust-to-weight ratio",
+   "category": "engineering",
+   "definition": "Thrust divided by weight. Above 1, a vehicle can lift off vertically.",
+   "connotation": "technical",
+   "example": "A thrust-to-weight ratio of 1.3 lets the rocket climb off the pad."
+  },
+  {
+   "term": "specific impulse",
+   "category": "engineering",
+   "definition": "Engine efficiency: thrust produced per unit of propellant weight flow per second, in seconds.",
+   "connotation": "technical; higher is more efficient",
+   "example": "A vacuum engine with 450 s specific impulse sips propellant."
+  },
+  {
+   "term": "isp",
+   "category": "engineering",
+   "definition": "Abbreviation for specific impulse.",
+   "connotation": "technical",
+   "example": "Compare Isp to judge which engine is more efficient."
+  },
+  {
+   "term": "twr",
+   "category": "engineering",
+   "definition": "Abbreviation for thrust-to-weight ratio.",
+   "connotation": "technical",
+   "example": "Check TWR before choosing a motor."
+  },
+  {
+   "term": "pid",
+   "category": "engineering",
+   "definition": "Proportional-Integral-Derivative controller: adjusts an output using present error, accumulated error, and rate of change.",
+   "connotation": "technical; common in control systems",
+   "example": "A PID loop kept the gimbal pointed straight."
+  },
+  {
+   "term": "pwm",
+   "category": "engineering",
+   "definition": "Pulse-Width Modulation: switching a signal on and off quickly to control average power.",
+   "connotation": "technical",
+   "example": "PWM dimmed the LED smoothly."
+  },
+  {
+   "term": "gpio",
+   "category": "engineering",
+   "definition": "General-Purpose Input/Output: pins on a board like a Raspberry Pi that read or drive signals.",
+   "connotation": "technical",
+   "example": "The reed switch connects to a GPIO pin and ground."
+  },
+  {
+   "term": "reed switch",
+   "category": "engineering",
+   "definition": "A switch with two metal reeds in a glass tube that close when a magnet is near.",
+   "connotation": "technical; used as a door sensor",
+   "example": "The reed switch on the door frame wakes Jarvis."
+  },
+  {
+   "term": "backpropagation",
+   "category": "engineering",
+   "definition": "Algorithm that computes how much each weight contributed to the error, so gradient descent can adjust it.",
+   "connotation": "technical; core of neural network training",
+   "example": "Backpropagation pushed the error back through each layer."
+  },
+  {
+   "term": "loss function",
+   "category": "engineering",
+   "definition": "A number measuring how wrong a model's predictions are; training tries to minimize it.",
+   "connotation": "technical",
+   "example": "Cross-entropy is the loss function for this classifier."
+  },
+  {
+   "term": "gradient descent",
+   "category": "engineering",
+   "definition": "Optimization method that nudges parameters in the direction that lowers the loss.",
+   "connotation": "technical",
+   "example": "Gradient descent lowered the loss every epoch."
+  },
+  {
+   "term": "epoch",
+   "category": "engineering",
+   "definition": "One full pass through the training data.",
+   "connotation": "technical",
+   "example": "After 600 epochs the accuracy reached 100%."
+  },
+  {
+   "term": "learning rate",
+   "category": "engineering",
+   "definition": "How big each weight update step is during training.",
+   "connotation": "technical",
+   "example": "A learning rate that is too high can make training unstable."
+  },
+  {
+   "term": "overfitting",
+   "category": "engineering",
+   "definition": "When a model memorizes training data but fails on new data.",
+   "connotation": "negative in machine learning",
+   "example": "Overfitting showed up as perfect training accuracy but poor test accuracy."
+  },
+  {
+   "term": "neural network",
+   "category": "engineering",
+   "definition": "A model of connected layers of weights that learns patterns from examples.",
+   "connotation": "technical",
+   "example": "The neural network maps a sentence to an intent."
+  },
+  {
+   "term": "softmax",
+   "category": "engineering",
+   "definition": "Function that turns raw scores into probabilities that sum to 1.",
+   "connotation": "technical",
+   "example": "Softmax gave add_task a 99% probability."
+  },
+  {
+   "term": "relu",
+   "category": "engineering",
+   "definition": "Rectified Linear Unit: activation that outputs the input if positive, otherwise zero.",
+   "connotation": "technical",
+   "example": "ReLU adds nonlinearity to the hidden layer."
+  },
+  {
+   "term": "mach",
+   "category": "engineering",
+   "definition": "Mach number: speed divided by the local speed of sound.",
+   "connotation": "technical",
+   "example": "Mach 1 is the speed of sound."
+  },
+  {
+   "term": "supersonic",
+   "category": "engineering",
+   "definition": "Faster than sound, above Mach 1.",
+   "connotation": "technical",
+   "example": "The jet went supersonic over the desert."
+  },
+  {
+   "term": "subsonic",
+   "category": "engineering",
+   "definition": "Slower than sound.",
+   "connotation": "technical",
+   "example": "Airliners cruise at subsonic speeds."
+  },
+  {
+   "term": "hypersonic",
+   "category": "engineering",
+   "definition": "Faster than Mach 5.",
+   "connotation": "technical",
+   "example": "Hypersonic vehicles face extreme heating."
+  },
+  {
+   "term": "apogee",
+   "category": "engineering",
+   "definition": "The highest point of an orbit or trajectory.",
+   "connotation": "technical",
+   "example": "The rocket deployed its parachute just after apogee."
+  },
+  {
+   "term": "perigee",
+   "category": "engineering",
+   "definition": "The lowest point of an orbit around Earth.",
+   "connotation": "technical",
+   "example": "The satellite sped up near perigee."
+  },
+  {
+   "term": "apoapsis",
+   "category": "engineering",
+   "definition": "The farthest point of an orbit around any body.",
+   "connotation": "technical",
+   "example": "Apoapsis is the general term; apogee is for Earth."
+  },
+  {
+   "term": "periapsis",
+   "category": "engineering",
+   "definition": "The closest point of an orbit around any body.",
+   "connotation": "technical",
+   "example": "The burn at periapsis raised the orbit."
+  },
+  {
+   "term": "orbit",
+   "category": "engineering",
+   "definition": "The curved path of an object around a larger body under gravity.",
+   "connotation": "technical",
+   "example": "The station stays in orbit about 400 km up."
+  },
+  {
+   "term": "escape velocity",
+   "category": "engineering",
+   "definition": "Minimum speed needed to break free of a body's gravity without further propulsion.",
+   "connotation": "technical",
+   "example": "Earth's escape velocity is about 11.2 km/s."
+  },
+  {
+   "term": "orbital velocity",
+   "category": "engineering",
+   "definition": "Speed needed to stay in orbit at a given altitude.",
+   "connotation": "technical",
+   "example": "Low Earth orbital velocity is about 7.8 km/s."
+  },
+  {
+   "term": "telemetry",
+   "category": "engineering",
+   "definition": "Measurements sent automatically from a remote system, like a rocket, to operators.",
+   "connotation": "technical",
+   "example": "Telemetry showed the battery voltage dropping."
+  },
+  {
+   "term": "avionics",
+   "category": "engineering",
+   "definition": "Electronic systems used in aircraft and spacecraft for control, navigation, and communication.",
+   "connotation": "technical",
+   "example": "The avionics bay holds the flight computer."
+  },
+  {
+   "term": "payload",
+   "category": "engineering",
+   "definition": "The cargo a vehicle carries, such as a satellite or instruments.",
+   "connotation": "technical",
+   "example": "The payload separated cleanly from the upper stage."
+  },
+  {
+   "term": "fairing",
+   "category": "engineering",
+   "definition": "The protective nose shell that shields a payload during launch.",
+   "connotation": "technical",
+   "example": "The fairing halves fell away above the atmosphere."
+  },
+  {
+   "term": "staging",
+   "category": "engineering",
+   "definition": "Dropping spent rocket stages to shed mass during flight.",
+   "connotation": "technical",
+   "example": "Staging improves efficiency on the way to orbit."
+  },
+  {
+   "term": "thrust",
+   "category": "engineering",
+   "definition": "The force an engine produces to push a vehicle.",
+   "connotation": "technical",
+   "example": "The engine produced 7,600 kN of thrust at liftoff."
+  },
+  {
+   "term": "drag",
+   "category": "engineering",
+   "definition": "Aerodynamic force opposing motion through air.",
+   "connotation": "technical",
+   "example": "Drag is highest in the thick lower atmosphere."
+  },
+  {
+   "term": "lift",
+   "category": "engineering",
+   "definition": "Aerodynamic force perpendicular to the airflow, holding a wing up.",
+   "connotation": "technical",
+   "example": "The wing's lift balanced the aircraft's weight."
+  },
+  {
+   "term": "trajectory",
+   "category": "engineering",
+   "definition": "The path a moving object follows through space.",
+   "connotation": "technical",
+   "example": "The simulation plotted the trajectory to apogee."
+  },
+  {
+   "term": "attitude",
+   "category": "engineering",
+   "definition": "A vehicle's orientation in space.",
+   "connotation": "technical",
+   "example": "Thrusters corrected the spacecraft's attitude."
+  },
+  {
+   "term": "gimbal",
+   "category": "engineering",
+   "definition": "A pivoted support that lets an engine or camera tilt.",
+   "connotation": "technical",
+   "example": "Engine gimbaling steers the rocket."
+  },
+  {
+   "term": "reaction wheel",
+   "category": "engineering",
+   "definition": "A spinning wheel that changes a spacecraft's orientation by exchanging angular momentum.",
+   "connotation": "technical",
+   "example": "Reaction wheels turned the telescope toward the target."
+  },
+  {
+   "term": "gyroscope",
+   "category": "engineering",
+   "definition": "A device that measures or maintains orientation.",
+   "connotation": "technical",
+   "example": "The gyroscope detected the board tilting."
+  },
+  {
+   "term": "accelerometer",
+   "category": "engineering",
+   "definition": "A sensor that measures acceleration.",
+   "connotation": "technical",
+   "example": "The accelerometer logged the launch shake."
+  },
+  {
+   "term": "altimeter",
+   "category": "engineering",
+   "definition": "An instrument that measures altitude.",
+   "connotation": "technical",
+   "example": "The altimeter triggered the parachute."
+  },
+  {
+   "term": "microcontroller",
+   "category": "engineering",
+   "definition": "A small computer on a single chip that runs one program, like an Arduino or Pico.",
+   "connotation": "technical",
+   "example": "The microcontroller read the sensor every 10 ms."
+  },
+  {
+   "term": "raspberry pi",
+   "category": "engineering",
+   "definition": "A small, low-cost single-board computer that runs Linux.",
+   "connotation": "technical",
+   "example": "The Raspberry Pi runs the door script."
+  },
+  {
+   "term": "servo",
+   "category": "engineering",
+   "definition": "A motor that moves to a commanded angle.",
+   "connotation": "technical",
+   "example": "The servo opened the latch."
+  },
+  {
+   "term": "actuator",
+   "category": "engineering",
+   "definition": "A component that moves or controls a mechanism.",
+   "connotation": "technical",
+   "example": "The actuator extended the landing leg."
+  },
+  {
+   "term": "sensor",
+   "category": "engineering",
+   "definition": "A device that detects a physical quantity and outputs a signal.",
+   "connotation": "technical",
+   "example": "The sensor detected the magnet."
+  },
+  {
+   "term": "debounce",
+   "category": "engineering",
+   "definition": "Ignoring rapid repeated signal changes from a switch so one press counts once.",
+   "connotation": "technical",
+   "example": "Debounce stopped the door from triggering twice."
+  },
+  {
+   "term": "pull-up resistor",
+   "category": "engineering",
+   "definition": "A resistor that holds a pin at a high voltage until something pulls it low.",
+   "connotation": "technical",
+   "example": "The internal pull-up kept the input stable."
+  },
+  {
+   "term": "voltage",
+   "category": "engineering",
+   "definition": "Electric potential difference, measured in volts.",
+   "connotation": "technical",
+   "example": "The Pi needs a stable 5 V supply."
+  },
+  {
+   "term": "current",
+   "category": "engineering",
+   "definition": "Flow of electric charge, measured in amperes.",
+   "connotation": "technical",
+   "example": "The motor drew too much current."
+  },
+  {
+   "term": "resistance",
+   "category": "engineering",
+   "definition": "Opposition to current flow, measured in ohms.",
+   "connotation": "technical",
+   "example": "The resistor limited the LED current."
+  },
+  {
+   "term": "torque",
+   "category": "engineering",
+   "definition": "Rotational force.",
+   "connotation": "technical",
+   "example": "The motor's torque turned the wheel."
+  },
+  {
+   "term": "moment of inertia",
+   "category": "engineering",
+   "definition": "A measure of how hard it is to change an object's rotation.",
+   "connotation": "technical",
+   "example": "A larger moment of inertia spins up more slowly."
+  },
+  {
+   "term": "center of mass",
+   "category": "engineering",
+   "definition": "The average position of an object's mass.",
+   "connotation": "technical",
+   "example": "Keep the center of mass ahead of the center of pressure for stability."
+  },
+  {
+   "term": "center of pressure",
+   "category": "engineering",
+   "definition": "The point where aerodynamic forces effectively act.",
+   "connotation": "technical",
+   "example": "Fins move the center of pressure backward."
+  },
+  {
+   "term": "stability margin",
+   "category": "engineering",
+   "definition": "Distance between center of mass and center of pressure, in body diameters.",
+   "connotation": "technical",
+   "example": "A stability margin of 1 to 2 calibers is typical for model rockets."
+  },
+  {
+   "term": "hohmann transfer",
+   "category": "engineering",
+   "definition": "An efficient two-burn maneuver that moves between two circular orbits.",
+   "connotation": "technical",
+   "example": "A Hohmann transfer moved the probe to a higher orbit."
+  },
+  {
+   "term": "low earth orbit",
+   "category": "engineering",
+   "definition": "Orbit roughly 160 to 2,000 km above Earth.",
+   "connotation": "technical",
+   "example": "Most crewed missions fly in low earth orbit."
+  },
+  {
+   "term": "geostationary orbit",
+   "category": "engineering",
+   "definition": "Orbit about 35,786 km up where a satellite stays fixed over one spot on Earth.",
+   "connotation": "technical",
+   "example": "Weather satellites often use geostationary orbit."
+  },
+  {
+   "term": "reentry",
+   "category": "engineering",
+   "definition": "Returning through the atmosphere from space.",
+   "connotation": "technical",
+   "example": "The heat shield protected the capsule during reentry."
+  },
+  {
+   "term": "heat shield",
+   "category": "engineering",
+   "definition": "Material that protects a vehicle from reentry heating.",
+   "connotation": "technical",
+   "example": "The ablative heat shield charred away safely."
+  },
+  {
+   "term": "ablative",
+   "category": "engineering",
+   "definition": "Designed to wear away to carry heat off.",
+   "connotation": "technical",
+   "example": "Ablative coatings protect reentry vehicles."
+  },
+  {
+   "term": "cad",
+   "category": "engineering",
+   "definition": "Computer-Aided Design: software for making precise 2D and 3D models.",
+   "connotation": "technical",
+   "example": "The enclosure was modeled in CAD."
+  },
+  {
+   "term": "tolerance",
+   "category": "engineering",
+   "definition": "Allowed variation in a dimension.",
+   "connotation": "technical",
+   "example": "The print tolerance left a 0.2 mm gap."
+  },
+  {
+   "term": "finite element analysis",
+   "category": "engineering",
+   "definition": "Simulation that breaks a part into small elements to predict stress and deformation.",
+   "connotation": "technical",
+   "example": "Finite element analysis showed where the bracket would bend."
+  },
+  {
+   "term": "cfd",
+   "category": "engineering",
+   "definition": "Computational Fluid Dynamics: simulating fluid flow.",
+   "connotation": "technical",
+   "example": "CFD predicted the drag on the nose cone."
+  },
+  {
+   "term": "wind tunnel",
+   "category": "engineering",
+   "definition": "A tube that blows controlled air past a model to test aerodynamics.",
+   "connotation": "technical",
+   "example": "The wind tunnel measured lift at different angles."
+  },
+  {
+   "term": "angle of attack",
+   "category": "engineering",
+   "definition": "Angle between a wing's chord line and the oncoming airflow.",
+   "connotation": "technical",
+   "example": "Lift rises with angle of attack until stall."
+  },
+  {
+   "term": "stall",
+   "category": "engineering",
+   "definition": "Sudden loss of lift when the angle of attack is too high.",
+   "connotation": "technical",
+   "example": "The wing stalled at about 16 degrees."
+  },
+  {
+   "term": "confident vs arrogant",
+   "category": "nuance",
+   "definition": "Confident: sure of your abilities, respected. Arrogant: sure of yourself in a way that looks down on others.",
+   "connotation": "confident is positive; arrogant is negative",
+   "example": "She was confident in her answer, but never arrogant about it."
+  },
+  {
+   "term": "thrifty vs cheap",
+   "category": "nuance",
+   "definition": "Thrifty: wisely careful with money. Cheap: unwilling to spend, or low quality.",
+   "connotation": "thrifty is positive; cheap is often negative",
+   "example": "Being thrifty got quality parts on sale; buying cheap ones meant replacing them."
+  },
+  {
+   "term": "curious vs nosy",
+   "category": "nuance",
+   "definition": "Curious: eager to learn. Nosy: prying into others' private matters.",
+   "connotation": "curious is positive; nosy is negative",
+   "example": "Curious about the project is good; reading his texts is nosy."
+  },
+  {
+   "term": "persistent vs stubborn",
+   "category": "nuance",
+   "definition": "Persistent: keeps trying toward a goal. Stubborn: refuses to change even when wrong.",
+   "connotation": "persistent is positive; stubborn is negative",
+   "example": "Persistent practice paid off; stubbornly ignoring the error wasted hours."
+  },
+  {
+   "term": "assertive vs aggressive",
+   "category": "nuance",
+   "definition": "Assertive: states needs firmly and respectfully. Aggressive: pushes in a hostile way.",
+   "connotation": "assertive is positive; aggressive is negative",
+   "example": "She was assertive in the debate without being aggressive."
+  },
+  {
+   "term": "cautious vs cowardly",
+   "category": "nuance",
+   "definition": "Cautious: careful about risk. Cowardly: avoids action out of fear, in a shameful way.",
+   "connotation": "cautious is neutral to positive; cowardly is negative",
+   "example": "A cautious test is smart, not cowardly."
+  },
+  {
+   "term": "proud vs vain",
+   "category": "nuance",
+   "definition": "Proud: pleased with an achievement. Vain: overly concerned with looking good or being admired.",
+   "connotation": "proud is often positive; vain is negative",
+   "example": "He was proud of the build without being vain."
+  },
+  {
+   "term": "frank vs blunt",
+   "category": "nuance",
+   "definition": "Frank: honest and open. Blunt: honest in a rough, tactless way.",
+   "connotation": "frank is positive; blunt can feel negative",
+   "example": "Be frank about the problem, but not blunt enough to hurt."
+  },
+  {
+   "term": "relaxed vs lazy",
+   "category": "nuance",
+   "definition": "Relaxed: calm and at ease. Lazy: unwilling to work.",
+   "connotation": "relaxed is positive; lazy is negative",
+   "example": "A relaxed evening is fine; skipping all homework is lazy."
+  },
+  {
+   "term": "economical vs stingy",
+   "category": "nuance",
+   "definition": "Economical: avoids waste. Stingy: refuses to give or spend even when appropriate.",
+   "connotation": "economical is positive; stingy is negative",
+   "example": "An economical design saves material; a stingy one skips safety parts."
+  },
+  {
+   "term": "detailed vs picky",
+   "category": "nuance",
+   "definition": "Detailed: thorough. Picky: hard to please about small things.",
+   "connotation": "detailed is positive; picky is negative",
+   "example": "Detailed feedback helps; being picky about font color doesn't."
+  },
+  {
+   "term": "youthful vs childish",
+   "category": "nuance",
+   "definition": "Youthful: fresh and energetic like youth. Childish: immature.",
+   "connotation": "youthful is positive; childish is negative",
+   "example": "Her youthful energy lifted the team; the childish tantrum didn't."
+  },
+  {
+   "term": "selective vs exclusive",
+   "category": "nuance",
+   "definition": "Selective: choosing carefully. Exclusive: shutting others out.",
+   "connotation": "selective is neutral; exclusive can be negative",
+   "example": "Be selective about projects, not exclusive toward people."
+  },
+  {
+   "term": "firm vs rigid",
+   "category": "nuance",
+   "definition": "Firm: steady and decided. Rigid: unwilling to bend or adapt.",
+   "connotation": "firm is positive; rigid is negative",
+   "example": "A firm deadline helps; a rigid plan breaks when things change."
+  },
+  {
+   "term": "quiet vs secretive",
+   "category": "nuance",
+   "definition": "Quiet: not loud or talkative. Secretive: hiding things.",
+   "connotation": "quiet is neutral; secretive can be suspicious",
+   "example": "He's quiet in class, not secretive."
+  },
+  {
+   "term": "unique vs weird",
+   "category": "nuance",
+   "definition": "Unique: one of a kind. Weird: strange, often in an off-putting way.",
+   "connotation": "unique is positive; weird can be negative or playful",
+   "example": "The design is unique; the wiring was just weird."
+  },
+  {
+   "term": "old vs vintage",
+   "category": "nuance",
+   "definition": "Old: existed a long time. Vintage: old and valued for quality or style.",
+   "connotation": "old is neutral; vintage is positive",
+   "example": "The old camera became a vintage collectible."
+  },
+  {
+   "term": "childlike vs childish",
+   "category": "nuance",
+   "definition": "Childlike: innocent and wondering. Childish: immature and silly in a bad way.",
+   "connotation": "childlike is positive; childish is negative",
+   "example": "Childlike curiosity drives science."
+  },
+  {
+   "term": "ambitious vs power-hungry",
+   "category": "nuance",
+   "definition": "Ambitious: driven to achieve. Power-hungry: craving control over others.",
+   "connotation": "ambitious is positive; power-hungry is negative",
+   "example": "She's ambitious about engineering, not power-hungry."
+  },
+  {
+   "term": "easygoing vs passive",
+   "category": "nuance",
+   "definition": "Easygoing: relaxed and tolerant. Passive: not acting when action is needed.",
+   "connotation": "easygoing is positive; passive is negative",
+   "example": "Easygoing about plans is fine; passive about a deadline isn't."
+  },
+  {
+   "term": "determined vs obsessed",
+   "category": "nuance",
+   "definition": "Determined: committed to a goal. Obsessed: fixated to an unhealthy degree.",
+   "connotation": "determined is positive; obsessed is often negative",
+   "example": "Determined to finish, but not obsessed."
+  },
+  {
+   "term": "clever vs cunning",
+   "category": "nuance",
+   "definition": "Clever: smart and inventive. Cunning: clever in a sly, deceptive way.",
+   "connotation": "clever is positive; cunning is negative",
+   "example": "A clever solution, not a cunning trick."
+  },
+  {
+   "term": "famous vs notorious",
+   "category": "nuance",
+   "definition": "Famous: well known. Notorious: well known for something bad.",
+   "connotation": "famous is positive or neutral; notorious is negative",
+   "example": "The famous engineer; the notorious scam site."
+  },
+  {
+   "term": "slim vs skinny",
+   "category": "nuance",
+   "definition": "Slim: attractively thin. Skinny: thin in a way that can sound unflattering.",
+   "connotation": "slim is positive; skinny can be negative",
+   "example": "The slim profile of the case."
+  },
+  {
+   "term": "brave vs reckless",
+   "category": "nuance",
+   "definition": "Brave: faces danger with courage. Reckless: ignores danger carelessly.",
+   "connotation": "brave is positive; reckless is negative",
+   "example": "Brave testing with safety gear; reckless testing without it."
+  },
+  {
+   "term": "modest vs insecure",
+   "category": "nuance",
+   "definition": "Modest: humble about success. Insecure: lacking confidence.",
+   "connotation": "modest is positive; insecure is negative",
+   "example": "Modest about the award, not insecure."
+  },
+  {
+   "term": "traditional vs old-fashioned",
+   "category": "nuance",
+   "definition": "Traditional: following long-held customs. Old-fashioned: outdated.",
+   "connotation": "traditional is neutral to positive; old-fashioned can be negative",
+   "example": "A traditional design can still feel modern, not old-fashioned."
+  },
+  {
+   "term": "calm vs cold",
+   "category": "nuance",
+   "definition": "Calm: peaceful and composed. Cold: emotionally distant or unfriendly.",
+   "connotation": "calm is positive; cold is negative",
+   "example": "Stay calm under pressure without seeming cold."
+  },
+  {
+   "term": "talkative vs chatty",
+   "category": "nuance",
+   "definition": "Talkative: talking a lot. Chatty: talking a lot in a friendly way.",
+   "connotation": "talkative is neutral; chatty is friendlier",
+   "example": "The chatty host made guests comfortable."
+  },
+  {
+   "term": "simple vs simplistic",
+   "category": "nuance",
+   "definition": "Simple: clear and uncomplicated. Simplistic: oversimplified, ignoring complexity.",
+   "connotation": "simple is positive; simplistic is negative",
+   "example": "A simple explanation is good; a simplistic one leaves out the physics."
+  }
+ ]
+}

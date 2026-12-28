@@ -65,6 +65,18 @@ ul.list li.done .txt{text-decoration:line-through;color:var(--muted)}
 .pill.low{color:var(--good);border-color:var(--good)}
 .pill.true{color:var(--good);border-color:var(--good)}
 .pill.false{color:var(--bad);border-color:var(--bad)}
+.pill.learned{color:var(--accent);border-color:var(--accent)}
+.dict-item{display:block !important}
+.dict-item .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dict-item .def{margin-top:3px}
+textarea{width:100%;min-height:120px;background:#0a101b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer}
+.switch input{width:44px;height:26px;appearance:none;background:#22304a;border-radius:999px;position:relative;transition:.2s;flex:0 0 auto}
+.switch input:checked{background:var(--good)}
+.switch input:before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked:before{left:21px}
+.badge{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);border:1px dashed var(--accent);border-radius:999px;padding:3px 9px}
+.dictlist{max-height:420px;overflow:auto}
 .result{margin-top:12px;background:#0a101b;border:1px solid var(--line);border-radius:12px;padding:12px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .kv b{font-weight:700}
@@ -107,6 +119,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
   <button data-go="sim" class="on">Door</button>
   <button data-go="tester">Brain Tester</button>
   <button data-go="teach">Teach Jarvis</button>
+  <button data-go="dict">Dictionary</button>
   <button data-go="facts">Facts</button>
   <button data-go="parts">Parts</button>
   <button data-go="roadmap">Roadmap</button>
@@ -154,6 +167,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
     <button class="small ghost" data-ex="add finish aerospace lab">add finish aerospace lab</button>
     <button class="small ghost" data-ex="done with physics homework">done with physics homework</button>
     <button class="small ghost" data-ex="what do I have left?">what do I have left?</button>
+    <button class="small ghost" data-ex="define locked in">define locked in</button>
+    <button class="small ghost" data-ex="what does delta-v mean">what does delta-v mean</button>
+    <button class="small ghost" data-ex="connotation of stubborn">connotation of stubborn</button>
   </div>
   <div class="result" id="cmdResult" hidden></div>
 </section>
@@ -186,6 +202,42 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
   </div>
   <div class="note" id="trainStatus">Not trained on your lessons yet.</div>
   <canvas id="lossChart" width="700" height="120" aria-label="Training loss"></canvas>
+</section>
+
+<!-- DICTIONARY -->
+<section class="card" id="dict">
+  <h2>Dictionary &amp; Bulk Teach</h2>
+  <p class="sub small">Words, slang, engineering terms, and connotation pairs Jarvis knows. Ask in the Brain Tester, like "define locked in".</p>
+
+  <h3>Live Internet Auto-Learn</h3>
+  <label class="switch"><input type="checkbox" id="autoLearn"><span><b>Auto-learn from the internet</b><br><span class="small muted">When a word or topic isn't known, look it up online and save it to memory.</span></span></label>
+  <div class="note" id="dictStatus">Loading knowledge_pack.json…</div>
+
+  <h3>What Jarvis knows</h3>
+  <input type="text" id="dictSearch" placeholder="Search words, definitions…" autocomplete="off">
+  <div class="seg" id="dictFilter" style="margin-top:8px">
+    <button data-f="all" class="on">All</button>
+    <button data-f="slang">Slang</button>
+    <button data-f="words">Words</button>
+    <button data-f="engineering">Engineering</button>
+    <button data-f="custom">Custom</button>
+  </div>
+  <div class="note" id="dictCount"></div>
+  <ul class="list dictlist" id="dictList"></ul>
+
+  <h3>Bulk Paste Importer</h3>
+  <p class="note">One per line: <code>term | definition | connotation</code> or <code>term: definition</code>. Add an example as a 4th part if you want.</p>
+  <textarea id="bulkText" placeholder="rizz | charm or skill at flirting | positive, casual&#10;yeet: to throw something hard&#10;delta-v | change in velocity | technical | Needs 9.4 km/s to reach orbit."></textarea>
+  <div class="row" style="margin-top:8px">
+    <select id="bulkCat" class="grow" aria-label="Category for imported entries">
+      <option value="custom">Save as: Custom</option>
+      <option value="slang">Save as: Slang</option>
+      <option value="words">Save as: Words</option>
+      <option value="engineering">Save as: Engineering</option>
+    </select>
+    <button class="primary" id="bulkImport">Import All</button>
+  </div>
+  <div class="note" id="bulkStatus"></div>
 </section>
 
 <!-- FACTS -->
@@ -449,6 +501,182 @@ function completeTask(cmd){
   if (!best) return null;
   best.done = true; saveTasks(); renderTasks(); return best;
 }
+
+/* ---------------- Dictionary & knowledge ---------------- */
+let pack = [];
+let customDict = LS.get("dj_dict_custom", []);
+let learnedDict = LS.get("dj_dict_learned", []);
+let autoLearn = LS.get("dj_autolearn", true);
+function saveDict(){ LS.set("dj_dict_custom", customDict); LS.set("dj_dict_learned", learnedDict); }
+function termKey(s){
+  return String(s).toLowerCase().replace(/\u2019/g, "'").replace(/[?!.,;"()]/g, " ").replace(/'/g, "").replace(/\s*-\s*/g, "-").replace(/\s+/g, " ").trim().replace(/^(a|an|the) /, "");
+}
+function allEntries(){ return pack.concat(learnedDict, customDict); }
+function findEntry(term){
+  const k = termKey(term); if (!k) return null;
+  const all = allEntries(); const k2 = k.replace(/-/g, " ");
+  for (let i = all.length - 1; i >= 0; i--){ const t = termKey(all[i].term); if (t === k || t.replace(/-/g, " ") === k2) return all[i]; }
+  return null;
+}
+function findPairs(term){
+  const k = termKey(term).replace(/-/g, " ");
+  return pack.filter(e => e.category === "nuance" && e.term.split(" vs ").some(side => termKey(side).replace(/-/g, " ") === k));
+}
+function sourceOf(e){
+  if (customDict.includes(e)) return "custom";
+  if (learnedDict.includes(e)) return "memory";
+  return "pack";
+}
+async function loadPack(){
+  try{
+    const r = await fetch("knowledge_pack.json", {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    pack = Array.isArray(j) ? j : (j.entries || []);
+  }catch(e){ pack = []; }
+  updateDictStatus(); renderDict();
+}
+function updateDictStatus(){
+  const counts = {}; pack.forEach(e => counts[e.category] = (counts[e.category] || 0) + 1);
+  const base = pack.length ? '<span class="ok">● Knowledge pack loaded: ' + pack.length + ' entries</span> (' + (counts.words||0) + ' words, ' + (counts.slang||0) + ' slang, ' + (counts.engineering||0) + ' engineering, ' + (counts.nuance||0) + ' connotation pairs)' : '<span class="err">● knowledge_pack.json could not load</span>';
+  $("dictStatus").innerHTML = base + ' · ' + customDict.length + ' custom · ' + learnedDict.length + ' auto-learned';
+}
+function parseLookup(cmd){
+  let t = cmd.trim().replace(/[?!.]+$/g, "").trim().replace(/^(?:hey |ok )?jarvis[, ]+/i, "").replace(/^please\s+/i, "");
+  let m;
+  if ((m = t.match(/^(?:define|definition of|meaning of|the meaning of|what is the meaning of|what's the meaning of|whats the meaning of|connotation of|the connotation of|what is the connotation of|what's the connotation of)\s+(.+)$/i)))
+    return {term: m[1].replace(/^(?:the )?(?:word|term|phrase) /i, "").replace(/ mean$/i, ""), mode: "explicit"};
+  if ((m = t.match(/^(?:what does|what do)\s+(.+?)\s+mean$/i))) return {term: m[1], mode: "explicit"};
+  if ((m = t.match(/^(?:what is|what's|whats|who is|who's|whos|who was|tell me about|explain)\s+(.+)$/i))) return {term: m[1], mode: "question"};
+  return {term: t, mode: "bare"};
+}
+const COMMAND_WORDS = new Set(["status","stop","briefing","hello","hi","hey","bye","goodbye","quiet","cancel"]);
+function describeEntry(e, pairs){
+  let s = e.term + (e.partOfSpeech ? " (" + e.partOfSpeech + ")" : "") + ": " + e.definition;
+  if (e.connotation) s += " Connotation: " + e.connotation + ".";
+  if (e.example) s += " Example: \"" + e.example + "\"";
+  (pairs || []).forEach(p => { s += " Compare " + p.term + ": " + p.definition; });
+  return s;
+}
+function entryHTML(e, pairs){
+  let h = '<div><b>' + esc(e.term) + '</b>' + (e.partOfSpeech ? ' <span class="muted small">(' + esc(e.partOfSpeech) + ')</span>' : '') + ': ' + esc(e.definition) + '</div>';
+  if (e.connotation) h += '<div style="margin-top:4px"><span class="muted">Connotation:</span> ' + esc(e.connotation) + '</div>';
+  if (e.example) h += '<div style="margin-top:4px"><span class="muted">Example:</span> "' + esc(e.example) + '"</div>';
+  (pairs || []).forEach(p => { h += '<div style="margin-top:4px"><span class="muted">Compare:</span> <b>' + esc(p.term) + '</b> — ' + esc(p.definition) + ' <span class="small muted">(' + esc(p.connotation) + ')</span></div>'; });
+  return h;
+}
+function dictResult(cmd, term, e, intent){
+  const pairs = e.category === "nuance" && / vs /.test(e.term) ? [] : findPairs(term);
+  return {command: cmd, intent, kind: "dict", term, entry: e, pairs, source: sourceOf(e), shownIntent: "dictionary", speech: describeEntry(e, pairs)};
+}
+// Returns a dictionary result, a "lookup_online" marker, or null to fall through to normal commands.
+function dictionaryLookup(cmd, intent){
+  const q = parseLookup(cmd);
+  const term = q.term.trim(); if (!term) return null;
+  const key = termKey(term);
+  let e = findEntry(term);
+  if (!e){
+    const pairs = findPairs(term);
+    if (pairs.length) e = {term, category: "nuance-side", definition: pairs.map(x => x.term + " — " + x.definition).join(" "), connotation: pairs.map(x => x.connotation).join("; "), example: pairs[0].example, _pairsOnly: true};
+  }
+  if (e){
+    if (q.mode === "bare" && COMMAND_WORDS.has(key)) return null;
+    if (q.mode === "question" && intent.label !== "unknown" && /\b(left|list|tasks?)\b/i.test(term) && !findEntry(term)) return null;
+    const res = dictResult(cmd, term, e, intent);
+    if (e._pairsOnly){ res.pairs = []; }
+    return res;
+  }
+  if (!autoLearn) {
+    if (q.mode === "explicit") return {command: cmd, intent, kind: "dict_miss", term, shownIntent: "dictionary", speech: "I don't know \"" + term + "\" yet. Turn on internet auto-learn, or add it in Dictionary & Bulk Teach."};
+    return null;
+  }
+  let online = false;
+  if (q.mode === "explicit" || q.mode === "question") online = !(intent.label !== "unknown" && /\b(left|list|tasks?|to do)\b/i.test(term));
+  else if (q.mode === "bare") online = intent.label === "unknown" && key.split(" ").length <= 3 && /[a-z]/i.test(key);
+  if (!online) return null;
+  return {command: cmd, intent, kind: "lookup_online", term, shownIntent: "dictionary", speech: "Looking up \"" + term + "\"…"};
+}
+async function fetchJSON(url, ms){
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms || 8000);
+  try{ const r = await fetch(url, {signal: ctrl.signal}); if (!r.ok) return null; return await r.json(); }
+  catch(e){ return null; }
+  finally{ clearTimeout(t); }
+}
+async function lookupOnline(term){
+  const clean = term.trim().replace(/^(a|an|the)\s+/i, "");
+  const single = !/\s/.test(clean);
+  const fromDict = async () => {
+    const d = await fetchJSON("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(clean.toLowerCase()));
+    if (Array.isArray(d) && d[0] && Array.isArray(d[0].meanings) && d[0].meanings.length){
+      const m = d[0].meanings[0]; const def = (m.definitions || [])[0] || {};
+      let example = def.example || "";
+      if (!example) for (const mm of d[0].meanings) for (const dd of mm.definitions || []) if (dd.example){ example = dd.example; break; }
+      if (def.definition) return {term: clean, category: "learned", definition: def.definition, partOfSpeech: m.partOfSpeech || "", connotation: "standard dictionary meaning" + (m.partOfSpeech ? " (" + m.partOfSpeech + ")" : ""), example, source: "dictionaryapi.dev", tag: "auto-learned"};
+    }
+    return null;
+  };
+  const fromWiki = async () => {
+    const w = await fetchJSON("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(clean.replace(/\s+/g, "_")));
+    if (w && w.extract && w.type !== "disambiguation"){
+      const sentences = w.extract.match(/.+?[.!?](?=\s+[A-Z0-9"(]|$)/g) || [w.extract];
+      return {term: clean, category: "learned", definition: sentences.slice(0, 2).join("").trim(), connotation: w.description ? "topic: " + w.description : "from Wikipedia", example: "", source: "wikipedia", tag: "auto-learned"};
+    }
+    return null;
+  };
+  if (single){ return (await fromDict()) || (await fromWiki()); }
+  return (await fromWiki()) || (await fromDict());
+}
+function rememberLearned(e){
+  const k = termKey(e.term);
+  learnedDict = learnedDict.filter(x => termKey(x.term) !== k);
+  learnedDict.push(e); saveDict(); updateDictStatus(); renderDict();
+}
+
+/* ---------------- Dictionary panel ---------------- */
+let dictFilter = "all";
+function dictCategoryOf(e, list){
+  if (list === "custom" || list === "learned") return list;
+  return e.category;
+}
+function renderDict(){
+  const ul = $("dictList"); if (!ul) return;
+  const q = termKey($("dictSearch").value || "").replace(/-/g, " ");
+  const rows = [];
+  customDict.forEach((e, i) => rows.push({e, list: "custom", i}));
+  learnedDict.forEach((e, i) => rows.push({e, list: "learned", i}));
+  pack.forEach((e, i) => rows.push({e, list: "pack", i}));
+  const shown = rows.filter(r => {
+    if (dictFilter === "custom" && r.list === "pack") return false;
+    if (dictFilter !== "all" && dictFilter !== "custom" && (r.list !== "pack" || r.e.category !== dictFilter)) return false;
+    if (!q) return true;
+    return (r.e.term + " " + r.e.definition + " " + (r.e.connotation || "")).toLowerCase().replace(/-/g, " ").includes(q);
+  });
+  $("dictCount").textContent = shown.length + " shown · " + (pack.length + customDict.length + learnedDict.length) + " total";
+  ul.innerHTML = "";
+  if (!shown.length){ ul.innerHTML = '<li class="muted">Nothing matches.</li>'; return; }
+  shown.slice(0, 300).forEach(r => {
+    const li = document.createElement("li"); li.className = "dict-item";
+    const tag = r.list === "learned" ? '<span class="pill learned">auto-learned</span>' : r.list === "custom" ? '<span class="pill">custom</span>' : '<span class="pill">' + esc(r.e.category) + '</span>';
+    li.innerHTML = '<div style="flex:1"><div class="head"><b>' + esc(r.e.term) + '</b>' + tag + '</div><div class="def small">' + esc(r.e.definition) + '</div>' + (r.e.connotation ? '<div class="small muted">Connotation: ' + esc(r.e.connotation) + '</div>' : '') + '</div>' + (r.list !== "pack" ? '<button class="small ghost" aria-label="Delete">✕</button>' : '');
+    const del = li.querySelector("button");
+    if (del) del.onclick = () => { if (r.list === "custom") customDict.splice(r.i, 1); else learnedDict.splice(r.i, 1); saveDict(); updateDictStatus(); renderDict(); };
+    ul.appendChild(li);
+  });
+}
+function parseBulk(text, cat){
+  const out = []; let bad = 0;
+  text.split(/\r?\n/).forEach(line => {
+    line = line.trim(); if (!line || line.startsWith("#")) return;
+    let parts;
+    if (line.includes("|")) parts = line.split("|").map(x => x.trim());
+    else if (line.includes("\t")) parts = line.split("\t").map(x => x.trim());
+    else { const i = line.indexOf(":"); if (i < 0){ bad++; return; } parts = [line.slice(0, i).trim(), line.slice(i + 1).trim()]; }
+    if (!parts[0] || !parts[1]){ bad++; return; }
+    out.push({term: parts[0], definition: parts[1], connotation: parts[2] || "", example: parts[3] || "", category: cat || "custom"});
+  });
+  return {out, bad};
+}
+
 function respond(cmd){
   const out = {command: cmd};
   const c = customLookup(cmd);
@@ -459,6 +687,8 @@ function respond(cmd){
   if (f){
     out.kind = "fact"; out.speech = f.truth ? "Yes. You taught me that \"" + f.text + "\" is true." : "No. You taught me that \"" + f.text + "\" is false."; out.shownIntent = "fact check"; return out; }
   if (f && !intent.fallback && (intent.label === "unknown")){ out.kind = "fact"; out.speech = "You taught me that \"" + f.text + "\" is " + (f.truth ? "true." : "false."); out.shownIntent = "fact check"; return out; }
+  const dict = dictionaryLookup(cmd, intent);
+  if (dict) return dict;
   const label = intent.label; out.shownIntent = label;
   if (label === "briefing") out.speech = buildBriefing().speech;
   else if (label === "greeting"){ const g = chooseGreeting(new Date().getHours(), openTasks().length); out.speech = (GREET_TEMPLATES[g.label] || "Hey {name}.").replace("{name}", "Jerimiah") + " What can I do for you?"; }
@@ -482,9 +712,24 @@ function bars(scores){
   if (!ents.length) return "";
   return '<div class="bars">' + ents.map(([k,v]) => '<div class="bar"><span>' + esc(k) + '</span><i style="width:' + Math.max(1, Math.round(v*100)) + '%"></i><span>' + Math.round(v*100) + '%</span></div>').join("") + "</div>";
 }
-function runCommand(){
+async function runCommand(){
   const cmd = $("cmd").value.trim(); if (!cmd) return;
-  const r = respond(cmd); lastResult = r;
+  let r = respond(cmd);
+  if (r.kind === "lookup_online"){
+    lastResult = r;
+    const box0 = $("cmdResult"); box0.hidden = false;
+    box0.innerHTML = '<div class="transcript"><span class="muted">Looking up "' + esc(r.term) + '" online…</span></div>';
+    let learned = null;
+    try { learned = await lookupOnline(r.term); } catch(e) { learned = null; }
+    if ($("cmd").value.trim() !== cmd) return;
+    if (learned){
+      rememberLearned(learned);
+      r = dictResult(cmd, r.term, learnedDict[learnedDict.length - 1], r.intent); r.fresh = true;
+    } else {
+      r = {command: cmd, intent: r.intent, kind: "dict_miss", term: r.term, shownIntent: "dictionary", speech: 'I could not find "' + r.term + '" online' + (navigator.onLine === false ? " (you seem to be offline)" : "") + ". You can teach it in Dictionary & Bulk Teach."};
+    }
+  }
+  lastResult = r;
   const box = $("cmdResult"); box.hidden = false;
   const it = r.intent;
   let html = '<div class="kv"><span class="muted">Intent</span><b>' + esc(r.shownIntent) + '</b></div>';
@@ -492,8 +737,14 @@ function runCommand(){
   if (r.priority) html += '<div class="kv"><span class="muted">Task priority</span><b>' + esc(r.priority.label) + ' <span class="muted small">(' + Math.round(r.priority.confidence*100) + '%)</span></b></div>';
   html += '<div class="kv"><span class="muted">Known words</span><b>' + it.known + '</b></div>';
   if (it.fallback) html += '<p class="note err">Fallback keyword match — the trained weights are not loaded.</p>';
-  html += bars(it.scores);
-  html += '<div class="transcript" style="margin-top:10px">' + esc(r.speech) + '</div>';
+  if (r.kind !== "dict" && r.kind !== "dict_miss") html += bars(it.scores);
+  if (r.kind === "dict"){
+    html += '<div class="transcript" style="margin-top:10px" id="dictAnswer">' + entryHTML(r.entry, r.pairs) + '</div>';
+    if (r.source === "memory") html += '<span class="badge">' + (r.fresh ? "Learned from web &amp; saved to memory" : "From memory (auto-learned earlier)") + '</span>';
+    else if (r.source === "custom") html += '<span class="badge">From your custom entries</span>';
+  } else {
+    html += '<div class="transcript" style="margin-top:10px">' + esc(r.speech) + '</div>';
+  }
   html += '<div class="feedback"><div class="small muted" style="margin-bottom:6px">Was that right?</div><div class="row"><button class="good" id="fbTrue">True (Right)</button><button class="bad" id="fbNot">Not True (Correct it)</button></div>' +
           '<div class="correct" id="correctBox"><div class="row" style="margin-top:4px"><select id="correctIntent" class="grow"></select></div>' +
           '<input type="text" id="correctText" placeholder="Or type the true answer / fact" style="margin-top:8px" autocomplete="off">' +
@@ -562,6 +813,9 @@ function feedbackTrue(){
   const r = lastResult; if (!r) return;
   const note = $("fbNote");
   if (!brain){ note.textContent = "Weights aren't loaded, so there's nothing to update."; return; }
+  if (r.kind === "dict" || r.kind === "dict_miss"){
+    if (r.kind === "dict" && r.source === "memory"){ const e = learnedDict.find(x => termKey(x.term) === termKey(r.entry.term)); if (e){ e.verified = true; saveDict(); } }
+    note.innerHTML = '<span class="ok">Thanks — keeping that definition.</span>'; return; }
   if (r.kind === "custom" || r.kind === "fact"){ note.innerHTML = '<span class="ok">Saved. That answer stays as you taught it.</span>'; return; }
   const label = r.intent.raw || r.intent.label;
   if (r.intent.label === "unknown" && r.intent.known === 0){ note.textContent = "It didn't recognize any words. Tap Not True and pick the right intent."; return; }
@@ -571,6 +825,16 @@ function feedbackTrue(){
 function feedbackCorrect(){
   const r = lastResult; if (!r) return;
   const note = $("fbNote");
+  if (r.kind === "dict" || r.kind === "dict_miss"){
+    const typed = $("correctText").value.trim();
+    if (!typed){ note.textContent = "Type the correct definition in the text box."; $("correctBox").classList.add("show"); return; }
+    const k = termKey(r.term);
+    learnedDict = learnedDict.filter(x => termKey(x.term) !== k);
+    const ex = customDict.find(x => termKey(x.term) === k);
+    if (ex) ex.definition = typed; else customDict.push({term: r.term, definition: typed, connotation: "", example: "", category: "custom"});
+    saveDict(); updateDictStatus(); renderDict();
+    note.innerHTML = '<span class="ok">Corrected. "' + esc(r.term) + '" now means: ' + esc(typed) + '</span>'; return;
+  }
   const choice = $("correctIntent").value;
   const typed = $("correctText").value.trim();
   const pr = $("correctPriority").value;
@@ -703,6 +967,7 @@ $("trainBtn").onclick = () => {
 $("downloadBtn").onclick = () => {
   const out = clone(brain || BASE || {});
   out.lessons = lessons; out.custom_replies = customs; out.facts = facts;
+  out.dictionary = {custom: customDict, auto_learned: learnedDict};
   const blob = new Blob([JSON.stringify(out)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "brain_weights.json"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -710,6 +975,7 @@ $("downloadBtn").onclick = () => {
 $("resetBtn").onclick = () => {
   if (!confirm("Reset to the base trained weights and clear your lessons, custom replies, and facts?")) return;
   LS.del("dj_brain"); lessons = []; customs = []; facts = []; saveTeach();
+  customDict = []; learnedDict = []; saveDict(); updateDictStatus(); renderDict();
   brain = BASE ? clone(BASE) : null;
   renderLessons(); renderFacts(); drawLoss([]);
   $("trainStatus").textContent = "Reset to base weights.";
@@ -804,6 +1070,18 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
 /* ---------------- Init ---------------- */
 renderMute(); renderTasks(); renderLessons(); renderFacts(); renderParts(); renderRoad();
 loadBrain();
+$("autoLearn").checked = !!autoLearn;
+$("autoLearn").onchange = (e) => { autoLearn = e.target.checked; LS.set("dj_autolearn", autoLearn); };
+$("dictSearch").oninput = renderDict;
+document.querySelectorAll("#dictFilter button").forEach(b => b.onclick = () => { dictFilter = b.dataset.f; document.querySelectorAll("#dictFilter button").forEach(x => x.classList.toggle("on", x === b)); renderDict(); });
+$("bulkImport").onclick = () => {
+  const {out, bad} = parseBulk($("bulkText").value, $("bulkCat").value);
+  out.forEach(e => { const k = termKey(e.term); const i = customDict.findIndex(x => termKey(x.term) === k); if (i >= 0) customDict[i] = e; else customDict.push(e); learnedDict = learnedDict.filter(x => termKey(x.term) !== k); });
+  saveDict(); updateDictStatus(); renderDict();
+  $("bulkStatus").innerHTML = out.length ? '<span class="ok">Imported ' + out.length + ' ' + (out.length === 1 ? "entry" : "entries") + '.</span>' + (bad ? ' Skipped ' + bad + ' line' + (bad === 1 ? "" : "s") + ' I could not read.' : '') + ' Saved on this phone.' : 'Nothing imported. Use "term | definition | connotation" or "term: definition".';
+  if (out.length) $("bulkText").value = "";
+};
+loadPack();
 window.DoorJarvis = { tokenize, classifyIntent, classifyPriority, chooseGreeting, get brain(){ return brain; }, get loaded(){ return brainLoaded; } };
 })();
 </script>
