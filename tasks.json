@@ -1,0 +1,30 @@
+{
+  "owner": "Jerimiah",
+  "note": "Starter tasks. Edit freely from the dashboard or with jarvis_door.py --add.",
+  "tasks": [
+    {
+      "id": 1,
+      "text": "Finish physics homework",
+      "done": false,
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "text": "Order parts for the door build",
+      "done": false,
+      "priority": "medium"
+    },
+    {
+      "id": 3,
+      "text": "Film the intro for the first video",
+      "done": false,
+      "priority": "medium"
+    },
+    {
+      "id": 4,
+      "text": "Clean my room",
+      "done": true,
+      "priority": "low"
+    }
+  ]
+}

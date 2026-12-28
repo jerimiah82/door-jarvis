@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Door Jarvis — Jerimiah's Custom AI</title>
+<meta name="description" content="Door Jarvis: a from-scratch neural network that greets Jerimiah at his bedroom door, plus a live brain tester and Teach Jarvis.">
+<style>
+:root{--bg:#070b12;--card:#0f1623;--card2:#141d2e;--line:#22304a;--text:#e8eef8;--muted:#93a3bd;--accent:#3dd6f5;--accent2:#7c5cff;--good:#3ddc97;--bad:#ff6b7a;--warn:#ffc857;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#13203a 0%,var(--bg) 60%);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+header.hero{padding:18px 4px 6px}
+.eyebrow{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;line-height:1.15;margin:8px 0 6px}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:15px;margin:16px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sub{color:var(--muted);margin:0}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+nav.tabs button.on{color:#041018;background:var(--accent);border-color:var(--accent)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 160px}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(135deg,var(--accent),#2aa8ff);color:#03121c;border-color:transparent}
+button.good{background:rgba(61,220,151,.14);border-color:var(--good);color:var(--good)}
+button.bad{background:rgba(255,107,122,.12);border-color:var(--bad);color:var(--bad)}
+button.ghost{background:transparent}
+button.small{min-height:36px;padding:6px 10px;font-size:13px}
+button:disabled{opacity:.5}
+input[type=text],select{width:100%;background:#0a101b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-height:46px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto}
+.seg{display:flex;gap:6px;background:#0a101b;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);min-height:40px;padding:8px}
+.seg button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.pipeline{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stage{border:1px solid var(--line);border-radius:12px;padding:10px;background:#0a101b;transition:.25s}
+.stage .n{font:600 11px ui-monospace,Menlo,monospace;color:var(--muted)}
+.stage .t{font-weight:700;font-size:14px}
+.stage .s{font-size:13px;color:var(--muted)}
+.stage.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,214,245,.25)}
+.stage.done{border-color:var(--good)}
+.stage.skip{border-color:var(--warn);opacity:.8}
+.door{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.door .leaf{width:46px;height:70px;border:2px solid var(--accent);border-radius:4px;position:relative;transform-origin:left center;transition:transform .5s;background:linear-gradient(135deg,#12203a,#0b1424)}
+.door .leaf:after{content:"";position:absolute;right:6px;top:32px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.door.open .leaf{transform:perspective(200px) rotateY(-55deg)}
+.transcript{margin-top:12px;border-left:3px solid var(--accent2);background:#0a101b;border-radius:0 12px 12px 0;padding:10px 12px;min-height:48px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+ul.list{list-style:none;padding:0;margin:8px 0}
+ul.list li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list li .txt{flex:1}
+ul.list li.done .txt{text-decoration:line-through;color:var(--muted)}
+.pill{font:600 11px ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.high{color:var(--bad);border-color:var(--bad)}
+.pill.medium{color:var(--warn);border-color:var(--warn)}
+.pill.low{color:var(--good);border-color:var(--good)}
+.pill.true{color:var(--good);border-color:var(--good)}
+.pill.false{color:var(--bad);border-color:var(--bad)}
+.result{margin-top:12px;background:#0a101b;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.kv b{font-weight:700}
+.bars{margin-top:6px}
+.bar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.feedback{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.feedback .row button{flex:1}
+.correct{margin-top:8px;display:none}
+.correct.show{display:block}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+.ok{color:var(--good)}
+.err{color:var(--bad)}
+canvas{width:100%;height:120px;background:#0a101b;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.total{font-size:22px;font-weight:800}
+.price{color:var(--muted);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#0a101b}
+summary{cursor:pointer;font-weight:700}
+ol.road{list-style:none;padding:0;margin:8px 0;counter-reset:r}
+ol.road li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.road li:before{counter-increment:r;content:counter(r);font:700 13px ui-monospace,Menlo,monospace;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:0 0 auto}
+ol.road li.done .rt{text-decoration:line-through;color:var(--muted)}
+.guides{display:grid;grid-template-columns:1fr;gap:6px}
+.guides a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a101b;text-decoration:none;color:var(--text)}
+.guides a span{color:var(--accent);font:600 12px ui-monospace,Menlo,monospace;margin-right:8px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+@media (min-width:640px){.pipeline{grid-template-columns:repeat(4,1fr)}.guides{grid-template-columns:1fr 1fr}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Jerimiah's from-scratch AI</div>
+  <h1>Door Jarvis</h1>
+  <p class="sub">A neural network trained from scratch in NumPy. This page runs the real trained weights right in your browser.</p>
+  <p class="note" id="brainStatus">Loading brain_weights.json…</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-go="sim" class="on">Door</button>
+  <button data-go="tester">Brain Tester</button>
+  <button data-go="teach">Teach Jarvis</button>
+  <button data-go="facts">Facts</button>
+  <button data-go="parts">Parts</button>
+  <button data-go="roadmap">Roadmap</button>
+</nav>
+
+<!-- SIMULATOR -->
+<section class="card" id="sim">
+  <h2>Live Door Simulator</h2>
+  <p class="sub small">Pick who opens the door. Jarvis only talks to Jerimiah.</p>
+  <div class="seg" id="who" style="margin-top:10px">
+    <button data-who="Jerimiah" class="on">Jerimiah</button>
+    <button data-who="Dad">Dad</button>
+    <button data-who="Sister">Sister</button>
+  </div>
+  <div class="door" id="door"><div class="leaf"></div><div><b id="doorState">Door closed</b><div class="small muted" id="doorWho">Waiting…</div></div></div>
+  <div class="row">
+    <button class="primary grow" id="openDoor">Open Door</button>
+    <button id="muteBtn" aria-pressed="false">🔊 Sound on</button>
+  </div>
+  <div class="pipeline" id="pipeline">
+    <div class="stage" data-i="0"><div class="n">STAGE 1</div><div class="t">Reed Switch</div><div class="s">idle</div></div>
+    <div class="stage" data-i="1"><div class="n">STAGE 2</div><div class="t">Face Check</div><div class="s">idle</div></div>
+    <div class="stage" data-i="2"><div class="n">STAGE 3</div><div class="t">Custom Neural Net</div><div class="s">idle</div></div>
+    <div class="stage" data-i="3"><div class="n">STAGE 4</div><div class="t">Voice Briefing</div><div class="s">idle</div></div>
+  </div>
+  <div class="transcript" id="transcript"><span class="muted">The spoken briefing will appear here.</span></div>
+
+  <h3>Tasks</h3>
+  <div class="row">
+    <input type="text" id="newTask" class="grow" placeholder="Add a task…" autocomplete="off">
+    <button id="addTaskBtn">Add</button>
+  </div>
+  <ul class="list" id="taskList"></ul>
+</section>
+
+<!-- TESTER -->
+<section class="card" id="tester">
+  <h2>Custom AI Brain Tester</h2>
+  <p class="sub small">Type a command. The page runs the real forward pass of your trained network.</p>
+  <div class="row" style="margin-top:10px">
+    <input type="text" id="cmd" class="grow" placeholder='e.g. "what do I have left?"' autocomplete="off">
+    <button class="primary" id="runCmd">Run</button>
+  </div>
+  <div class="row small" style="margin-top:8px" id="examples">
+    <button class="small ghost" data-ex="add finish aerospace lab">add finish aerospace lab</button>
+    <button class="small ghost" data-ex="done with physics homework">done with physics homework</button>
+    <button class="small ghost" data-ex="what do I have left?">what do I have left?</button>
+  </div>
+  <div class="result" id="cmdResult" hidden></div>
+</section>
+
+<!-- TEACH -->
+<section class="card" id="teach">
+  <h2>Teach Jarvis</h2>
+  <p class="sub small">Tell it what's true and what's not. Every correction retrains the network in your browser with real backpropagation.</p>
+
+  <h3>Teach a phrase</h3>
+  <input type="text" id="teachPhrase" placeholder="Phrase, e.g. yo what's the move" autocomplete="off">
+  <div class="row" style="margin-top:8px">
+    <select id="teachIntent" class="grow" aria-label="Intent"></select>
+    <button id="addPhraseBtn">Add phrase</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <input type="text" id="customPhrase" class="grow" placeholder="Custom phrase" autocomplete="off">
+    <input type="text" id="customReply" class="grow" placeholder="Jarvis should reply…" autocomplete="off">
+  </div>
+  <div class="row" style="margin-top:8px"><button id="addCustomBtn">Add custom reply</button></div>
+
+  <h3>Your lessons</h3>
+  <ul class="list" id="lessonList"></ul>
+
+  <h3>Train</h3>
+  <div class="row">
+    <button class="primary grow" id="trainBtn">Train Brain</button>
+    <button id="downloadBtn">Download Updated Weights</button>
+    <button id="resetBtn" class="ghost">Reset to Base Weights</button>
+  </div>
+  <div class="note" id="trainStatus">Not trained on your lessons yet.</div>
+  <canvas id="lossChart" width="700" height="120" aria-label="Training loss"></canvas>
+</section>
+
+<!-- FACTS -->
+<section class="card" id="facts">
+  <h2>True / False Facts</h2>
+  <p class="sub small">Teach Jarvis statements as true or false. Ask it later, like "is the sky blue?"</p>
+  <input type="text" id="factText" placeholder="Statement, e.g. Mars is a planet" autocomplete="off" style="margin-top:10px">
+  <div class="row" style="margin-top:8px">
+    <button class="good grow" id="factTrue">True</button>
+    <button class="bad grow" id="factFalse">False</button>
+  </div>
+  <ul class="list" id="factList"></ul>
+</section>
+
+<!-- PARTS -->
+<section class="card" id="parts">
+  <h2>Parts &amp; Budget</h2>
+  <div class="seg" id="tier" style="margin-top:10px">
+    <button data-tier="starter" class="on">Starter Pi Kit (~$110)</button>
+    <button data-tier="full">Full AI + Editing Rig (~$750)</button>
+  </div>
+  <ul class="list" id="partsList"></ul>
+  <div class="row" style="justify-content:space-between"><span class="muted">Checked so far</span><span class="total" id="partsTotal">$0</span></div>
+  <div class="row" style="justify-content:space-between"><span class="muted">Full estimate</span><span class="price" id="partsAll"></span></div>
+</section>
+
+<!-- ROADMAP -->
+<section class="card" id="roadmap">
+  <h2>Build Roadmap</h2>
+  <ol class="road" id="roadList"></ol>
+  <h3>15 Engineering Guides</h3>
+  <div class="guides" id="guides"></div>
+</section>
+
+<footer>Door Jarvis · trained from scratch · runs locally in your browser</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------------- Brain (same math as brain.py) ---------------- */
+const CONTRACTIONS = {"what's":"what is","whats":"what is","i'm":"i am","im":"i am","i've":"i have","ive":"i have","don't":"do not","dont":"do not","can't":"cannot","cant":"cannot","it's":"it is","that's":"that is","thats":"that is","let's":"let us","you're":"you are","i'll":"i will","didn't":"did not","haven't":"have not","isn't":"is not"};
+function tokenize(text){
+  text = String(text).toLowerCase().replace(/\u2019/g, "'");
+  const words = text.match(/[a-z0-9']+/g) || [];
+  const out = [];
+  for (let w of words){ w = w.replace(/^'+|'+$/g, ""); if(!w) continue; (CONTRACTIONS[w] || w).split(" ").forEach(x => out.push(x)); }
+  return out;
+}
+function vectorize(text, vocab){
+  const idx = new Map(vocab.map((w,i)=>[w,i]));
+  const x = new Float64Array(vocab.length); let known = 0;
+  for (const w of tokenize(text)){ const j = idx.get(w); if (j !== undefined){ x[j] += 1; known++; } }
+  return {x, known};
+}
+function softmax(z){ const m = Math.max(...z); const e = z.map(v => Math.exp(v - m)); const s = e.reduce((a,b)=>a+b,0); return e.map(v => v/s); }
+function forward(net, x){
+  const H = net.b1.length, O = net.b2.length;
+  const h = new Float64Array(H);
+  for (let j=0;j<H;j++){ let s = net.b1[j]; for (let i=0;i<x.length;i++){ if (x[i]) s += x[i]*net.W1[i][j]; } h[j] = s > 0 ? s : 0; }
+  const z = new Array(O);
+  for (let k=0;k<O;k++){ let s = net.b2[k]; for (let j=0;j<H;j++){ if (h[j]) s += h[j]*net.W2[j][k]; } z[k] = s; }
+  return {h, p: softmax(z)};
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+let BASE = null;      // base weights as loaded
+let brain = null;     // live brain (may be updated by teaching)
+let brainLoaded = false;
+
+const FALLBACK = null; // if fetch fails we use keyword fallback
+
+async function loadBrain(){
+  const saved = LS.get("dj_brain", null);
+  try{
+    const r = await fetch("brain_weights.json", {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    BASE = await r.json();
+    brainLoaded = true;
+  }catch(e){
+    BASE = null; brainLoaded = false;
+  }
+  if (saved && saved.heads && saved.vocabs){ brain = saved; }
+  else if (BASE){ brain = clone(BASE); }
+  else { brain = null; }
+  const st = $("brainStatus");
+  if (brainLoaded) st.innerHTML = '<span class="ok">● Real trained weights loaded</span> · intent head ' + BASE.heads.intent.W1.length + ' words → ' + BASE.heads.intent.b1.length + ' hidden → ' + BASE.labels.intent.length + ' intents' + (saved ? ' · <span class="ok">using your taught weights</span>' : '');
+  else if (brain) st.innerHTML = '<span class="ok">● Using your saved taught weights</span> (base file could not be fetched)';
+  else st.innerHTML = '<span class="err">● brain_weights.json could not load — using a simple keyword fallback</span>';
+  fillIntentSelect();
+}
+
+function classifyText(head, text){
+  const {x, known} = vectorize(text, brain.vocabs[head]);
+  const {p} = forward(brain.heads[head], x);
+  const labels = brain.labels[head];
+  const order = p.map((v,i)=>i).sort((a,b)=>p[b]-p[a]);
+  const scores = {}; order.forEach(i => scores[labels[i]] = p[i]);
+  return {label: labels[order[0]], confidence: p[order[0]], known, scores};
+}
+const KEYWORDS = [
+  ["add_task", /\b(add|remind|remember|new task|put)\b/],
+  ["complete_task", /\b(done|finished|complete|completed|check off|cross off|did)\b/],
+  ["briefing", /\b(left|tasks|list|briefing|catch me up)\b/],
+  ["status", /\b(status|online|diagnostics|working|health)\b/],
+  ["greeting", /\b(hello|hi|hey|morning|yo)\b/],
+  ["stop", /\b(stop|bye|goodbye|quiet|cancel|never ?mind)\b/],
+];
+function classifyIntent(text){
+  if (!brain){
+    const t = text.toLowerCase();
+    for (const [lab, re] of KEYWORDS) if (re.test(t)) return {label: lab, confidence: 0.5, known: 1, scores: {[lab]:0.5}, fallback:true};
+    return {label:"unknown", confidence:0, known:0, scores:{}, fallback:true};
+  }
+  const res = classifyText("intent", text);
+  res.raw = res.label;
+  if (res.known === 0 || res.confidence < 0.45) res.label = "unknown";
+  return res;
+}
+function classifyPriority(text){
+  if (!brain) return {label:"medium", confidence:0, scores:{}, fallback:true};
+  return classifyText("priority", text);
+}
+function timeBucket(h){ return (h>=5&&h<12)?"morning":(h>=12&&h<17)?"afternoon":(h>=17&&h<22)?"evening":"night"; }
+function loadBucket(n){ return n<=0?"none":n<=3?"few":"many"; }
+const GREET_TEMPLATES = {
+  morning_clear: "Good morning, {name}. Your list is clear.",
+  morning_busy: "Good morning, {name}.",
+  afternoon: "Good afternoon, {name}.",
+  evening: "Good evening, {name}.",
+  night: "Hey {name}, it's late.",
+  all_done: "Nice work, {name}. Everything on your list is done.",
+};
+function chooseGreeting(hour, open){
+  if (!brain) return {label: timeBucket(hour)==="night" ? "night" : timeBucket(hour)==="morning" ? "morning_busy" : timeBucket(hour), confidence: 0};
+  const tb = ["morning","afternoon","evening","night"], lb = ["none","few","many"];
+  const x = new Float64Array(7); x[tb.indexOf(timeBucket(hour))] = 1; x[4 + lb.indexOf(loadBucket(open))] = 1;
+  const {p} = forward(brain.heads.greeting, x);
+  const i = p.indexOf(Math.max(...p));
+  return {label: brain.labels.greeting[i], confidence: p[i]};
+}
+
+/* ---------------- Tasks ---------------- */
+const DEFAULT_TASKS = [
+  {id:1,text:"Finish physics homework",done:false,priority:"high"},
+  {id:2,text:"Order parts for the door build",done:false,priority:"medium"},
+  {id:3,text:"Film the intro for the first video",done:false,priority:"medium"},
+  {id:4,text:"Clean my room",done:true,priority:"low"}
+];
+let tasks = LS.get("dj_tasks", null) || clone(DEFAULT_TASKS);
+function saveTasks(){ LS.set("dj_tasks", tasks); }
+const openTasks = () => tasks.filter(t => !t.done);
+const PRIO = {high:0, medium:1, low:2};
+function renderTasks(){
+  const ul = $("taskList"); ul.innerHTML = "";
+  if (!tasks.length){ ul.innerHTML = '<li class="muted">No tasks yet.</li>'; return; }
+  tasks.forEach(t => {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    li.innerHTML = '<input type="checkbox" ' + (t.done?"checked":"") + ' aria-label="Done"><span class="txt">' + esc(t.text) + '</span><span class="pill ' + esc(t.priority) + '">' + esc(t.priority) + '</span><button class="small ghost" aria-label="Delete">✕</button>';
+    li.querySelector("input").onchange = (e) => { t.done = e.target.checked; saveTasks(); renderTasks(); };
+    li.querySelector("button").onclick = () => { tasks = tasks.filter(x => x.id !== t.id); saveTasks(); renderTasks(); };
+    ul.appendChild(li);
+  });
+}
+function addTask(text, priority){
+  text = text.trim(); if (!text) return null;
+  const pr = priority || classifyPriority(text).label;
+  const t = {id: Date.now(), text, done:false, priority: pr};
+  tasks.push(t); saveTasks(); renderTasks(); return t;
+}
+$("addTaskBtn").onclick = () => { addTask($("newTask").value); $("newTask").value = ""; };
+$("newTask").onkeydown = (e) => { if (e.key === "Enter") $("addTaskBtn").click(); };
+
+function buildBriefing(hour){
+  hour = hour == null ? new Date().getHours() : hour;
+  const todo = openTasks().slice().sort((a,b)=>(PRIO[a.priority]??1)-(PRIO[b.priority]??1));
+  const g = chooseGreeting(hour, todo.length);
+  let greeting = (GREET_TEMPLATES[g.label] || "Hey {name}.").replace("{name}", "Jerimiah");
+  let speech;
+  if (!todo.length){ if (g.label !== "all_done" && g.label !== "morning_clear") greeting += " Nothing left on your list."; speech = greeting; }
+  else {
+    const parts = todo.map(t => t.text + (t.priority === "high" ? " (high priority)" : ""));
+    speech = greeting + " You have " + todo.length + " thing" + (todo.length !== 1 ? "s" : "") + " left to do: " + (parts.length === 1 ? parts[0] : parts.slice(0,-1).join(", ") + ", and " + parts[parts.length-1]) + ".";
+  }
+  return {speech, style: g.label, confidence: g.confidence};
+}
+
+/* ---------------- Speech ---------------- */
+let muted = LS.get("dj_muted", false);
+function renderMute(){ const b = $("muteBtn"); b.textContent = muted ? "🔇 Muted" : "🔊 Sound on"; b.setAttribute("aria-pressed", String(muted)); }
+$("muteBtn").onclick = () => { muted = !muted; LS.set("dj_muted", muted); renderMute(); if (muted && window.speechSynthesis) speechSynthesis.cancel(); };
+function speak(text){
+  if (muted || !text || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.98; u.pitch = 0.9;
+    const v = speechSynthesis.getVoices().find(v => /en-GB/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ---------------- Simulator ---------------- */
+let who = "Jerimiah", simBusy = false;
+document.querySelectorAll("#who button").forEach(b => b.onclick = () => { who = b.dataset.who; document.querySelectorAll("#who button").forEach(x => x.classList.toggle("on", x === b)); });
+function setStage(i, cls, text){ const s = document.querySelector('.stage[data-i="' + i + '"]'); s.className = "stage" + (cls ? " " + cls : ""); s.querySelector(".s").textContent = text; }
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+$("openDoor").onclick = async () => {
+  if (simBusy) return; simBusy = true; $("openDoor").disabled = true;
+  for (let i=0;i<4;i++) setStage(i, "", "idle");
+  $("door").classList.add("open"); $("doorState").textContent = "Door open"; $("doorWho").textContent = who + " opened the door";
+  $("transcript").innerHTML = '<span class="muted">Running pipeline…</span>';
+  setStage(0, "active", "triggered"); await wait(650); setStage(0, "done", "triggered");
+  setStage(1, "active", "checking…"); await wait(750);
+  const owner = who === "Jerimiah";
+  if (!owner){
+    setStage(1, "skip", who + " — not Jerimiah"); await wait(400);
+    setStage(2, "skip", "skipped"); setStage(3, "skip", "silent");
+    $("transcript").innerHTML = "Door opened by <b>" + esc(who) + "</b>. Not Jerimiah — staying quiet.";
+  } else {
+    setStage(1, "done", "verified: Jerimiah"); await wait(400);
+    setStage(2, "active", "thinking…"); await wait(650);
+    const b = buildBriefing();
+    setStage(2, "done", "greeting: " + b.style + " (" + Math.round(b.confidence*100) + "%)"); await wait(400);
+    setStage(3, "active", "speaking…");
+    $("transcript").textContent = b.speech; speak(b.speech);
+    await wait(900); setStage(3, "done", muted ? "shown (muted)" : "spoken");
+  }
+  await wait(1200); $("door").classList.remove("open"); $("doorState").textContent = "Door closed";
+  simBusy = false; $("openDoor").disabled = false;
+};
+
+/* ---------------- Custom replies + facts ---------------- */
+let customs = LS.get("dj_custom", []);   // {phrase, reply}
+let facts = LS.get("dj_facts", []);       // {text, truth}
+let lessons = LS.get("dj_lessons", []);   // {text, head:"intent"|"priority", label}
+const norm = (s) => tokenize(s).join(" ");
+const FACT_SKIP = new Set(["is","are","was","were","do","does","did","the","a","an","it","that","true","false"]);
+function factKey(text){ return tokenize(text).filter(w => !FACT_SKIP.has(w)).join(" "); }
+function factLookup(text){
+  const q = factKey(text);
+  if (!q) return null;
+  for (const f of facts){ if (factKey(f.text) === q) return f; }
+  return null;
+}
+function customLookup(text){ const n = norm(text); return customs.find(c => norm(c.phrase) === n) || null; }
+
+/* ---------------- Command handling ---------------- */
+const ADD_PREFIX = /^(?:hey |ok |please )*(?:jarvis[, ]+)?(?:please )?(?:add(?: a)?(?: task)?|new task|remind me to|remember to|put)\s+/i;
+function extractAdded(cmd){ return cmd.trim().replace(ADD_PREFIX, "").replace(/\s+(?:on|to) my list\s*$/i, "").replace(/\s+please\s*$/i, "").replace(/[.\s]+$/, ""); }
+const DONE_WORDS = /\b(i|have|has|finished|finish|done|with|mark|marked|check|checked|off|cross|complete|completed|the|my|a|as|is|it|task|did)\b/gi;
+function completeTask(cmd){
+  const key = cmd.toLowerCase().replace(DONE_WORDS, " ").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+  let best = null, bestScore = 0;
+  for (const t of tasks){ if (t.done) continue; const tw = tokenize(t.text); const score = key.filter(k => tw.includes(k)).length; if (score > bestScore){ best = t; bestScore = score; } }
+  if (!best && key.length === 0){ const o = openTasks(); if (o.length === 1) best = o[0]; }
+  if (!best) return null;
+  best.done = true; saveTasks(); renderTasks(); return best;
+}
+function respond(cmd){
+  const out = {command: cmd};
+  const c = customLookup(cmd);
+  const f = factLookup(cmd);
+  const intent = classifyIntent(cmd);
+  out.intent = intent; 
+  if (c){ out.kind = "custom"; out.speech = c.reply; out.shownIntent = "custom reply"; return out; }
+  if (f){
+    out.kind = "fact"; out.speech = f.truth ? "Yes. You taught me that \"" + f.text + "\" is true." : "No. You taught me that \"" + f.text + "\" is false."; out.shownIntent = "fact check"; return out; }
+  if (f && !intent.fallback && (intent.label === "unknown")){ out.kind = "fact"; out.speech = "You taught me that \"" + f.text + "\" is " + (f.truth ? "true." : "false."); out.shownIntent = "fact check"; return out; }
+  const label = intent.label; out.shownIntent = label;
+  if (label === "briefing") out.speech = buildBriefing().speech;
+  else if (label === "greeting"){ const g = chooseGreeting(new Date().getHours(), openTasks().length); out.speech = (GREET_TEMPLATES[g.label] || "Hey {name}.").replace("{name}", "Jerimiah") + " What can I do for you?"; }
+  else if (label === "add_task"){
+    const text = extractAdded(cmd);
+    if (!text || /^(task|a task)$/i.test(text)) out.speech = "What should I add?";
+    else { const t = addTask(text); out.task = t; out.speech = "Added " + t.text + " as " + t.priority + " priority."; }
+  }
+  else if (label === "complete_task"){ const t = completeTask(cmd); out.speech = t ? "Nice. Marked " + t.text + " done. " + openTasks().length + " left." : "I couldn't tell which task you meant."; }
+  else if (label === "status"){ const n = openTasks().length; out.speech = "All systems online. " + n + " task" + (n !== 1 ? "s" : "") + " open."; }
+  else if (label === "stop") out.speech = "Okay. I'll be here when you get back.";
+  else out.speech = "Sorry, I didn't understand that. Try: what do I have left?";
+  if (label === "add_task" || /\b(priority|urgent)\b/i.test(cmd)) out.priority = classifyPriority(extractAdded(cmd) || cmd);
+  else out.priority = classifyPriority(cmd);
+  return out;
+}
+
+let lastResult = null;
+function bars(scores){
+  const ents = Object.entries(scores || {});
+  if (!ents.length) return "";
+  return '<div class="bars">' + ents.map(([k,v]) => '<div class="bar"><span>' + esc(k) + '</span><i style="width:' + Math.max(1, Math.round(v*100)) + '%"></i><span>' + Math.round(v*100) + '%</span></div>').join("") + "</div>";
+}
+function runCommand(){
+  const cmd = $("cmd").value.trim(); if (!cmd) return;
+  const r = respond(cmd); lastResult = r;
+  const box = $("cmdResult"); box.hidden = false;
+  const it = r.intent;
+  let html = '<div class="kv"><span class="muted">Intent</span><b>' + esc(r.shownIntent) + '</b></div>';
+  html += '<div class="kv"><span class="muted">Confidence</span><b>' + Math.round(it.confidence*100) + '%</b></div>';
+  if (r.priority) html += '<div class="kv"><span class="muted">Task priority</span><b>' + esc(r.priority.label) + ' <span class="muted small">(' + Math.round(r.priority.confidence*100) + '%)</span></b></div>';
+  html += '<div class="kv"><span class="muted">Known words</span><b>' + it.known + '</b></div>';
+  if (it.fallback) html += '<p class="note err">Fallback keyword match — the trained weights are not loaded.</p>';
+  html += bars(it.scores);
+  html += '<div class="transcript" style="margin-top:10px">' + esc(r.speech) + '</div>';
+  html += '<div class="feedback"><div class="small muted" style="margin-bottom:6px">Was that right?</div><div class="row"><button class="good" id="fbTrue">True (Right)</button><button class="bad" id="fbNot">Not True (Correct it)</button></div>' +
+          '<div class="correct" id="correctBox"><div class="row" style="margin-top:4px"><select id="correctIntent" class="grow"></select></div>' +
+          '<input type="text" id="correctText" placeholder="Or type the true answer / fact" style="margin-top:8px" autocomplete="off">' +
+          '<div class="row" style="margin-top:8px"><select id="correctPriority" class="grow"><option value="">Priority was fine</option><option value="high">Priority: high</option><option value="medium">Priority: medium</option><option value="low">Priority: low</option></select><button class="primary" id="correctGo">Teach this</button></div></div>' +
+          '<div class="note" id="fbNote"></div></div>';
+  box.innerHTML = html;
+  speak(r.speech);
+  $("fbTrue").onclick = () => feedbackTrue();
+  $("fbNot").onclick = () => { $("correctBox").classList.add("show"); fillCorrectSelect(); };
+  $("correctGo").onclick = () => feedbackCorrect();
+}
+$("runCmd").onclick = runCommand;
+$("cmd").onkeydown = (e) => { if (e.key === "Enter") runCommand(); };
+document.querySelectorAll("#examples button").forEach(b => b.onclick = () => { $("cmd").value = b.dataset.ex; runCommand(); });
+
+/* ---------------- Teaching ---------------- */
+const INTENT_CHOICES = () => {
+  const base = brain ? brain.labels.intent.slice() : ["briefing","add_task","complete_task","greeting","status","stop"];
+  return base;
+};
+function fillIntentSelect(){
+  const sel = $("teachIntent"); const cur = sel.value;
+  sel.innerHTML = INTENT_CHOICES().map(l => '<option value="' + esc(l) + '">' + esc(l === "briefing" ? "briefing (list_tasks)" : l) + '</option>').join("") + '<option value="__new__">+ new intent…</option>';
+  if (cur) sel.value = cur;
+}
+function fillCorrectSelect(){
+  const sel = $("correctIntent");
+  sel.innerHTML = '<option value="">Correct intent…</option>' + INTENT_CHOICES().map(l => '<option value="' + esc(l) + '">' + esc(l === "briefing" ? "briefing (list_tasks)" : l) + '</option>').join("") + '<option value="__fact_true__">This is a fact that is TRUE</option><option value="__fact_false__">This is a fact that is FALSE</option><option value="__custom__">Reply with the text I type</option>';
+}
+function renderLessons(){
+  const ul = $("lessonList"); ul.innerHTML = "";
+  const items = [];
+  lessons.forEach((l, i) => items.push({kind:"lesson", i, text:l.text, tag:l.head === "priority" ? "priority: " + l.label : l.label}));
+  customs.forEach((c, i) => items.push({kind:"custom", i, text:c.phrase, tag:"reply: " + c.reply}));
+  if (!items.length){ ul.innerHTML = '<li class="muted">No lessons yet. Add a phrase above, or use True / Not True under a prediction.</li>'; return; }
+  items.forEach(it => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="txt">' + esc(it.text) + '</span><span class="pill">' + esc(it.tag) + '</span><button class="small ghost" aria-label="Delete">✕</button>';
+    li.querySelector("button").onclick = () => { if (it.kind === "lesson") lessons.splice(it.i, 1); else customs.splice(it.i, 1); saveTeach(); renderLessons(); };
+    ul.appendChild(li);
+  });
+}
+function saveTeach(){ LS.set("dj_lessons", lessons); LS.set("dj_custom", customs); LS.set("dj_facts", facts); }
+function addLesson(text, head, label){
+  text = text.trim(); label = String(label).trim().toLowerCase().replace(/\s+/g, "_");
+  if (!text || !label) return false;
+  const ex = lessons.find(l => l.head === head && norm(l.text) === norm(text));
+  if (ex) ex.label = label; else lessons.push({text, head, label});
+  saveTeach(); renderLessons(); return true;
+}
+$("addPhraseBtn").onclick = () => {
+  let label = $("teachIntent").value;
+  if (label === "__new__"){ label = prompt("New intent name:") || ""; }
+  if (label === "list_tasks") label = "briefing";
+  if (addLesson($("teachPhrase").value, "intent", label)) $("teachPhrase").value = "";
+  fillIntentSelect();
+};
+$("addCustomBtn").onclick = () => {
+  const p = $("customPhrase").value.trim(), r = $("customReply").value.trim();
+  if (!p || !r) return;
+  const ex = customs.find(c => norm(c.phrase) === norm(p)); if (ex) ex.reply = r; else customs.push({phrase:p, reply:r});
+  $("customPhrase").value = ""; $("customReply").value = ""; saveTeach(); renderLessons();
+};
+
+function feedbackTrue(){
+  const r = lastResult; if (!r) return;
+  const note = $("fbNote");
+  if (!brain){ note.textContent = "Weights aren't loaded, so there's nothing to update."; return; }
+  if (r.kind === "custom" || r.kind === "fact"){ note.innerHTML = '<span class="ok">Saved. That answer stays as you taught it.</span>'; return; }
+  const label = r.intent.raw || r.intent.label;
+  if (r.intent.label === "unknown" && r.intent.known === 0){ note.textContent = "It didn't recognize any words. Tap Not True and pick the right intent."; return; }
+  addLesson(r.command, "intent", label);
+  trainBrain(60, "Reinforced: \"" + r.command + "\" → " + label).then(msg => { note.innerHTML = '<span class="ok">True — reinforced.</span> ' + esc(msg); });
+}
+function feedbackCorrect(){
+  const r = lastResult; if (!r) return;
+  const note = $("fbNote");
+  const choice = $("correctIntent").value;
+  const typed = $("correctText").value.trim();
+  const pr = $("correctPriority").value;
+  if (!choice && !typed && !pr){ note.textContent = "Pick the right intent or type the true answer."; return; }
+  if (choice === "__fact_true__" || choice === "__fact_false__"){
+    setFact(typed || r.command.replace(/\?+$/, ""), choice === "__fact_true__");
+    note.innerHTML = '<span class="ok">Saved as a ' + (choice === "__fact_true__" ? "true" : "false") + ' fact.</span>'; return;
+  }
+  if (choice === "__custom__" || (!choice && typed && !INTENT_CHOICES().includes(typed.toLowerCase().replace(/\s+/g,"_")))){
+    if (!typed){ note.textContent = "Type the reply Jarvis should give."; return; }
+    const ex = customs.find(c => norm(c.phrase) === norm(r.command)); if (ex) ex.reply = typed; else customs.push({phrase: r.command, reply: typed});
+    saveTeach(); renderLessons();
+    note.innerHTML = '<span class="ok">Saved. Next time you say that, Jarvis replies: "' + esc(typed) + '"</span>'; return;
+  }
+  let label = choice || typed.toLowerCase().replace(/\s+/g, "_");
+  if (label === "list_tasks") label = "briefing";
+  if (!brain){ note.textContent = "Weights aren't loaded, so the network can't retrain."; return; }
+  if (label) addLesson(r.command, "intent", label);
+  if (pr) addLesson(r.command, "priority", pr);
+  trainBrain(80, "Corrected").then(msg => { note.innerHTML = '<span class="ok">Learned from your correction.</span> ' + esc(msg) + ' Run the command again to check.'; });
+}
+
+/* ---------------- Training (gradient descent + backprop) ---------------- */
+// Original training phrases, so new lessons don't make it forget what it already knew.
+const BASE_DATA = {"intent": {"briefing": ["what do i have left", "what's left to do", "what is left", "whats left", "remind me what i have to do", "what are my tasks", "read my list", "anything left", "what do i still need to do", "tell me my tasks", "briefing", "give me my briefing", "what's on my list today", "do i have anything left", "what do i need to do today", "list my tasks", "what tasks are left", "read me my to do list", "what's left on my list", "jarvis what do i have left", "catch me up", "what should i do", "anything i still need to do", "show my tasks", "what is on my list", "tell me what's left", "do i still have stuff to do", "my tasks please"], "add_task": ["add a task", "add homework", "remind me to study", "put this on my list", "new task finish the essay", "add finish the essay", "remember to charge the battery", "add buy solder", "add task clean my room", "remind me to call grandma", "put homework on my list", "add study physics to my list", "new task edit the video", "remember to do laundry", "add email my teacher", "remind me to pack my bag", "add practice guitar", "new task write my essay", "add read chapter four", "put wash the dishes on my list", "remember to submit the assignment", "add film the intro", "remind me to water the plants", "add task order parts"], "complete_task": ["i finished homework", "mark it done", "task complete", "i did it", "check off homework", "done with the essay", "finished my task", "mark homework complete", "i finished the essay", "mark study physics done", "homework is done", "i completed the video edit", "check off laundry", "mark the dishes as done", "finished cleaning my room", "i did my homework", "cross off buy solder", "mark email my teacher complete", "done with guitar practice", "i finished reading chapter four", "the assignment is done", "mark packing done", "completed the intro", "i'm done with homework"], "greeting": ["hello", "hey jarvis", "good morning", "hi", "good evening", "hey", "good afternoon", "hello jarvis", "hi jarvis", "hey there", "morning jarvis", "yo jarvis", "hello there", "hi there jarvis", "good morning jarvis", "evening jarvis", "hey buddy", "what's up jarvis"], "status": ["system status", "are you online", "status report", "how are you running", "diagnostics", "are you working", "status", "run diagnostics", "are you there", "is everything working", "system check", "are you ok", "report status", "how is the system", "are all systems online", "health check"], "stop": ["never mind", "stop", "that's all", "goodbye", "quiet", "cancel", "bye jarvis", "stop talking", "be quiet", "that's it", "shut up", "go to sleep", "thanks that's all", "ok stop", "bye", "see you later", "cancel that", "nevermind"]}, "priority": {"high": ["homework due tomorrow", "urgent call from school", "fix the bug before the deadline", "prep for the final exam", "finish essay due tonight", "study for the physics test", "submit assignment", "math test tomorrow", "pay phone bill", "project deadline friday", "turn in lab report", "exam prep", "chemistry quiz tomorrow", "finish application deadline", "call the doctor today", "urgent fix the code", "scholarship essay due", "study for exam", "assignment due today", "submit the form before deadline", "test on monday", "finish project due friday", "important meeting tomorrow"], "medium": ["edit the video", "edit the tiktok clip", "film the build video", "practice piano", "sketch the circuit layout", "order jumper wires", "practice guitar", "read chapter four", "film the intro", "order parts", "write code for the door sensor", "work on the website", "study spanish", "plan the next build", "record voiceover", "organize my desk", "research raspberry pi camera", "sketch the enclosure", "update the playlist", "learn numpy", "design the thumbnail", "solder the circuit", "write a poem", "review notes", "train the model"], "low": ["clean my room", "clean the garage", "tidy up later", "sort the toolbox", "wash the car sometime", "organize my backpack", "do laundry", "wash the dishes", "water the plants", "take out the trash", "organize cables", "tidy the desk", "vacuum", "fold clothes", "watch a movie", "clean the keyboard", "sort the screws", "wipe the monitor", "put away tools", "charge headphones sometime", "rearrange the shelf", "dust the shelf", "clean the skateboard bearings", "organize the drawer", "sweep the floor"]}};
+
+function ensureWord(head, w){
+  const vocab = brain.vocabs[head];
+  if (vocab.includes(w)) return;
+  vocab.push(w);
+  const H = brain.heads[head].b1.length;
+  brain.heads[head].W1.push(new Array(H).fill(0));
+}
+function ensureLabel(head, label){
+  const labels = brain.labels[head];
+  if (labels.includes(label)) return;
+  labels.push(label);
+  brain.heads[head].W2.forEach(row => row.push(0));
+  brain.heads[head].b2.push(0);
+}
+function buildSet(head){
+  const rows = [];
+  const data = BASE_DATA[head] || {};
+  for (const [lab, phrases] of Object.entries(data)) for (const p of phrases) rows.push([p, lab]);
+  for (const l of lessons) if (l.head === head) { for (let k=0;k<3;k++) rows.push([l.text, l.label]); } // weight Jerimiah's lessons
+  for (const [p, lab] of rows){ tokenize(p).forEach(w => ensureWord(head, w)); ensureLabel(head, lab); }
+  const vocab = brain.vocabs[head], labels = brain.labels[head];
+  return rows.map(([p, lab]) => ({x: vectorize(p, vocab).x, y: labels.indexOf(lab)}));
+}
+function trainEpoch(head, set, lr, l2){
+  const net = brain.heads[head];
+  const N = set.length, H = net.b1.length, O = net.b2.length, V = net.W1.length;
+  const gW1 = Array.from({length:V}, () => new Float64Array(H)), gb1 = new Float64Array(H);
+  const gW2 = Array.from({length:H}, () => new Float64Array(O)), gb2 = new Float64Array(O);
+  let loss = 0;
+  for (const {x, y} of set){
+    const {h, p} = forward(net, x);
+    loss += -Math.log(p[y] + 1e-12);
+    const dz = p.slice(); dz[y] -= 1;
+    for (let k=0;k<O;k++){ gb2[k] += dz[k]; for (let j=0;j<H;j++) if (h[j]) gW2[j][k] += h[j]*dz[k]; }
+    for (let j=0;j<H;j++){
+      if (h[j] <= 0) continue;
+      let dh = 0; for (let k=0;k<O;k++) dh += dz[k]*net.W2[j][k];
+      gb1[j] += dh;
+      for (let i=0;i<V;i++) if (x[i]) gW1[i][j] += x[i]*dh;
+    }
+  }
+  for (let j=0;j<H;j++){
+    net.b1[j] -= lr*gb1[j]/N;
+    for (let k=0;k<O;k++) net.W2[j][k] -= lr*(gW2[j][k]/N + l2*net.W2[j][k]);
+    for (let i=0;i<V;i++) net.W1[i][j] -= lr*(gW1[i][j]/N + l2*net.W1[i][j]);
+  }
+  for (let k=0;k<O;k++) net.b2[k] -= lr*gb2[k]/N;
+  return loss / N;
+}
+function accuracy(head, set){
+  let ok = 0; for (const {x, y} of set){ const {p} = forward(brain.heads[head], x); if (p.indexOf(Math.max(...p)) === y) ok++; }
+  return set.length ? ok / set.length : 0;
+}
+function drawLoss(hist){
+  const c = $("lossChart"), ctx = c.getContext("2d"); const W = c.width, Hh = c.height;
+  ctx.clearRect(0,0,W,Hh);
+  if (!hist.length) return;
+  const max = Math.max(...hist, 0.01);
+  ctx.strokeStyle = "#3dd6f5"; ctx.lineWidth = 3; ctx.beginPath();
+  hist.forEach((v,i) => { const x = hist.length === 1 ? 0 : i/(hist.length-1)*(W-16)+8; const y = Hh-8 - (v/max)*(Hh-20); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+  ctx.stroke();
+  ctx.fillStyle = "#93a3bd"; ctx.font = "14px system-ui"; ctx.fillText("loss " + hist[hist.length-1].toFixed(4), 10, 18);
+}
+let training = false;
+function trainBrain(epochs, why){
+  return new Promise(resolve => {
+    if (!brain){ resolve("Weights aren't loaded."); return; }
+    if (training){ resolve("Already training."); return; }
+    training = true; $("trainBtn").disabled = true;
+    const heads = ["intent"]; if (lessons.some(l => l.head === "priority")) heads.push("priority");
+    const sets = {}; heads.forEach(h => sets[h] = buildSet(h));
+    const hist = []; let ep = 0;
+    const startLoss = heads.reduce((a,h) => a + trainEpochLossOnly(h, sets[h]), 0) / heads.length;
+    hist.push(startLoss);
+    function step(){
+      const chunk = 4;
+      for (let c=0;c<chunk && ep<epochs;c++, ep++){
+        let l = 0; heads.forEach(h => l += trainEpoch(h, sets[h], 0.5, 1e-4)); hist.push(l / heads.length);
+      }
+      drawLoss(hist);
+      $("trainStatus").textContent = "Epoch " + ep + " / " + epochs + " · loss " + hist[hist.length-1].toFixed(4);
+      if (ep < epochs){ requestAnimationFrame(step); return; }
+      const acc = heads.map(h => h + " " + Math.round(accuracy(h, sets[h])*100) + "%").join(", ");
+      brain.meta = Object.assign({}, brain.meta, {taught_in_browser: new Date().toISOString(), lessons: lessons.length, custom_replies: customs.length, facts: facts.length});
+      brain.lessons = lessons; brain.custom_replies = customs; brain.facts = facts;
+      LS.set("dj_brain", brain);
+      training = false; $("trainBtn").disabled = false;
+      const msg = "Loss " + startLoss.toFixed(4) + " → " + hist[hist.length-1].toFixed(4) + " · accuracy " + acc + ".";
+      $("trainStatus").innerHTML = '<span class="ok">' + esc(why || "Trained") + '.</span> ' + esc(msg) + " Saved on this phone.";
+      $("brainStatus").innerHTML = '<span class="ok">● Using your taught weights</span> · ' + lessons.length + " lesson" + (lessons.length===1?"":"s");
+      fillIntentSelect();
+      resolve(msg);
+    }
+    step();
+  });
+}
+function trainEpochLossOnly(head, set){
+  let loss = 0; for (const {x, y} of set){ const {p} = forward(brain.heads[head], x); loss += -Math.log(p[y] + 1e-12); } return set.length ? loss / set.length : 0;
+}
+$("trainBtn").onclick = () => {
+  if (!lessons.length){ $("trainStatus").textContent = "Add at least one lesson first (a phrase + intent, or a True / Not True correction)."; return; }
+  trainBrain(150, "Trained on " + lessons.length + " lesson" + (lessons.length===1?"":"s"));
+};
+$("downloadBtn").onclick = () => {
+  const out = clone(brain || BASE || {});
+  out.lessons = lessons; out.custom_replies = customs; out.facts = facts;
+  const blob = new Blob([JSON.stringify(out)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "brain_weights.json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("Reset to the base trained weights and clear your lessons, custom replies, and facts?")) return;
+  LS.del("dj_brain"); lessons = []; customs = []; facts = []; saveTeach();
+  brain = BASE ? clone(BASE) : null;
+  renderLessons(); renderFacts(); drawLoss([]);
+  $("trainStatus").textContent = "Reset to base weights.";
+  loadBrain();
+};
+
+/* ---------------- Facts ---------------- */
+function setFact(text, truth){
+  text = String(text).trim().replace(/^(is|are)\s+/i, "").replace(/\?+$/, "").replace(/\s+(is\s+)?(true|false)$/i, "");
+  if (!text) return;
+  const ex = facts.find(f => norm(f.text) === norm(text)); if (ex) ex.truth = truth; else facts.push({text, truth});
+  saveTeach(); renderFacts();
+}
+function renderFacts(){
+  const ul = $("factList"); ul.innerHTML = "";
+  if (!facts.length){ ul.innerHTML = '<li class="muted">No facts yet.</li>'; return; }
+  facts.forEach((f, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="txt">' + esc(f.text) + '</span><button class="small pill ' + (f.truth ? "true" : "false") + '">' + (f.truth ? "TRUE" : "FALSE") + '</button><button class="small ghost" aria-label="Delete">✕</button>';
+    li.querySelectorAll("button")[0].onclick = () => { f.truth = !f.truth; saveTeach(); renderFacts(); };
+    li.querySelectorAll("button")[1].onclick = () => { facts.splice(i, 1); saveTeach(); renderFacts(); };
+    ul.appendChild(li);
+  });
+}
+$("factTrue").onclick = () => { setFact($("factText").value, true); $("factText").value = ""; };
+$("factFalse").onclick = () => { setFact($("factText").value, false); $("factText").value = ""; };
+$("factText").onkeydown = (e) => { if (e.key === "Enter") $("factTrue").click(); };
+
+/* ---------------- Parts ---------------- */
+const PARTS = {
+  starter: [
+    ["Raspberry Pi 5 (4GB)", 60], ["Official 27W USB-C power supply", 11], ["32GB microSD card (A2)", 9],
+    ["MC-38 magnetic reed switch + jumpers", 6], ["Camera (Pi Camera Module 3 or USB webcam)", 16], ["USB speaker + USB mic", 8]
+  ],
+  full: [
+    ["Used NVIDIA RTX 3060 12GB", 230], ["AMD Ryzen 5 5600 or Intel i5-12400", 125], ["B550 / B760 motherboard", 100],
+    ["32GB (2×16GB) DDR4-3200 RAM", 60], ["1TB NVMe SSD", 65], ["650W 80+ Bronze/Gold power supply", 70], ["Mesh case + tower cooler", 100]
+  ]
+};
+let tier = LS.get("dj_tier", "starter");
+let checked = LS.get("dj_parts", {});
+function renderParts(){
+  document.querySelectorAll("#tier button").forEach(b => b.classList.toggle("on", b.dataset.tier === tier));
+  const ul = $("partsList"); ul.innerHTML = "";
+  let sum = 0, all = 0;
+  PARTS[tier].forEach(([name, price], i) => {
+    const key = tier + ":" + i; const on = !!checked[key];
+    all += price; if (on) sum += price;
+    const li = document.createElement("li"); if (on) li.className = "done";
+    li.innerHTML = '<input type="checkbox" ' + (on?"checked":"") + '><span class="txt">' + esc(name) + '</span><span class="price">$' + price + '</span>';
+    li.querySelector("input").onchange = (e) => { checked[key] = e.target.checked; LS.set("dj_parts", checked); renderParts(); };
+    ul.appendChild(li);
+  });
+  $("partsTotal").textContent = "$" + sum;
+  $("partsAll").textContent = "$" + all;
+}
+document.querySelectorAll("#tier button").forEach(b => b.onclick = () => { tier = b.dataset.tier; LS.set("dj_tier", tier); renderParts(); });
+
+/* ---------------- Roadmap + guides ---------------- */
+const ROAD = [
+  ["Get the starter kit", "Pi 5, power supply, microSD, reed switch, camera, USB speaker and mic."],
+  ["Wire the door trigger", "Reed switch on a GPIO pin and GND, then run jarvis_door.py and watch it trigger."],
+  ["Make it know it's you", "Enroll your face and set the threshold so it ignores Dad and Sister. Add the phone Bluetooth backup."],
+  ["Voice briefing + tasks", "Connect tasks, let the greeting head pick the style, and speak it with offline TTS."],
+  ["Run it 24/7 and film it", "Auto-start on boot, privacy settings, then film episode 1."]
+];
+let road = LS.get("dj_road", {});
+function renderRoad(){
+  const ol = $("roadList"); ol.innerHTML = "";
+  ROAD.forEach(([t, d], i) => {
+    const li = document.createElement("li"); if (road[i]) li.className = "done";
+    li.innerHTML = '<input type="checkbox" ' + (road[i]?"checked":"") + '><div><div class="rt"><b>' + esc(t) + '</b></div><div class="small muted">' + esc(d) + '</div></div>';
+    li.querySelector("input").onchange = (e) => { road[i] = e.target.checked; LS.set("dj_road", road); renderRoad(); };
+    ol.appendChild(li);
+  });
+}
+const GUIDES = [
+  ["01_parts_sourcing.md","Parts sourcing"],["02_wiring_and_enclosure.md","Wiring & enclosure"],["03_face_recognition_pipeline.md","Face recognition pipeline"],
+  ["04_wake_word_voice.md","Wake word & voice"],["05_custom_slm_guide.md","Custom small language model"],["06_youtube_script_ep1.md","YouTube script, episode 1"],
+  ["07_tiktok_reels_hooks.md","TikTok / Reels hooks"],["08_next_10_projects.md","Next 10 projects"],["09_home_server_setup.md","Home server setup"],
+  ["10_calendar_tasks_sync.md","Calendar & tasks sync"],["11_ble_phone_backup.md","Bluetooth phone backup"],["12_pytorch_math_cheat_sheet.md","PyTorch math cheat sheet"],
+  ["13_filming_gear_budget.md","Filming gear on a budget"],["14_aerospace_portfolio_plan.md","Aerospace portfolio plan"],["15_security_and_testing.md","Security & testing"]
+];
+$("guides").innerHTML = GUIDES.map(([f, t]) => '<a href="https://github.com/jerimiah82/door-jarvis/blob/main/team/' + f + '" target="_blank" rel="noopener"><span>' + f.slice(0,2) + '</span>' + esc(t) + '</a>').join("");
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $(b.dataset.go).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------------- Init ---------------- */
+renderMute(); renderTasks(); renderLessons(); renderFacts(); renderParts(); renderRoad();
+loadBrain();
+window.DoorJarvis = { tokenize, classifyIntent, classifyPriority, chooseGreeting, get brain(){ return brain; }, get loaded(){ return brainLoaded; } };
+})();
+</script>
+</body>
+</html>
