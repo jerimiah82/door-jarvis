@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Door Jarvis — Jerimiah's Custom AI</title>
-<meta name="description" content="Door Jarvis: a from-scratch neural network that greets Jerimiah at his bedroom door, plus a live brain tester and Teach Jarvis.">
+<title>Jarvis</title>
+<meta name="description" content="Jarvis with durable memory, plus the bedroom door extension.">
 <style>
 :root{--bg:#070b12;--card:#0f1623;--card2:#141d2e;--line:#22304a;--text:#e8eef8;--muted:#93a3bd;--accent:#3dd6f5;--accent2:#7c5cff;--good:#3ddc97;--bad:#ff6b7a;--warn:#ffc857;--radius:16px}
 *{box-sizing:border-box}
@@ -77,6 +77,25 @@ textarea{width:100%;min-height:120px;background:#0a101b;color:var(--text);border
 .switch input:checked:before{left:21px}
 .badge{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);border:1px dashed var(--accent);border-radius:999px;padding:3px 9px}
 .dictlist{max-height:420px;overflow:auto}
+.panel[hidden]{display:none}
+.engine{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0a101b}
+.progress{height:8px;background:#22304a;border-radius:999px;overflow:hidden;margin-top:8px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s}
+.messages{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:40vh}
+.msg{display:flex;flex-direction:column;max-width:88%}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg.jarvis{align-self:flex-start;align-items:flex-start}
+.bubble{padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.msg.user .bubble{background:linear-gradient(135deg,var(--accent),#2aa8ff);color:#03121c;border-bottom-right-radius:4px}
+.msg.jarvis .bubble{background:#0a101b;border:1px solid var(--line);border-bottom-left-radius:4px}
+.reply-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.reply-actions .correct-row{display:flex;gap:6px;width:100%;margin-top:4px}
+.reply-actions .correct-row[hidden]{display:none}
+.reply-actions .fb{width:100%}
+.badge.saved{margin-top:4px}
+.composer{position:sticky;bottom:0;background:var(--card);padding:8px 0 2px}
+input[type=password]{width:100%;background:#0a101b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-height:46px}
+label.btn{cursor:pointer}
 .result{margin-top:12px;background:#0a101b;border:1px solid var(--line);border-radius:12px;padding:12px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .kv b{font-weight:700}
@@ -109,99 +128,75 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
 <body>
 <div class="wrap">
 <header class="hero">
-  <div class="eyebrow">Jerimiah's from-scratch AI</div>
-  <h1>Door Jarvis</h1>
-  <p class="sub">A neural network trained from scratch in NumPy. This page runs the real trained weights right in your browser.</p>
-  <p class="note" id="brainStatus">Loading brain_weights.json…</p>
+  <h1 style="margin:4px 0">Jarvis</h1>
+  <p class="note" id="brainStatus" hidden>Loading brain_weights.json…</p>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button data-go="sim" class="on">Door</button>
-  <button data-go="tester">Brain Tester</button>
-  <button data-go="teach">Teach Jarvis</button>
-  <button data-go="dict">Dictionary</button>
-  <button data-go="facts">Facts</button>
-  <button data-go="parts">Parts</button>
-  <button data-go="roadmap">Roadmap</button>
+  <button data-panel="chat" class="on">Chat</button>
+  <button data-panel="memory">Memory</button>
+  <button data-panel="extensions">Extensions</button>
 </nav>
 
-<!-- SIMULATOR -->
-<section class="card" id="sim">
-  <h2>Live Door Simulator</h2>
-  <p class="sub small">Pick who opens the door. Jarvis only talks to Jerimiah.</p>
-  <div class="seg" id="who" style="margin-top:10px">
-    <button data-who="Jerimiah" class="on">Jerimiah</button>
-    <button data-who="Dad">Dad</button>
-    <button data-who="Sister">Sister</button>
-  </div>
-  <div class="door" id="door"><div class="leaf"></div><div><b id="doorState">Door closed</b><div class="small muted" id="doorWho">Waiting…</div></div></div>
-  <div class="row">
-    <button class="primary grow" id="openDoor">Open Door</button>
-    <button id="muteBtn" aria-pressed="false">🔊 Sound on</button>
-  </div>
-  <div class="pipeline" id="pipeline">
-    <div class="stage" data-i="0"><div class="n">STAGE 1</div><div class="t">Reed Switch</div><div class="s">idle</div></div>
-    <div class="stage" data-i="1"><div class="n">STAGE 2</div><div class="t">Face Check</div><div class="s">idle</div></div>
-    <div class="stage" data-i="2"><div class="n">STAGE 3</div><div class="t">Custom Neural Net</div><div class="s">idle</div></div>
-    <div class="stage" data-i="3"><div class="n">STAGE 4</div><div class="t">Voice Briefing</div><div class="s">idle</div></div>
-  </div>
-  <div class="transcript" id="transcript"><span class="muted">The spoken briefing will appear here.</span></div>
 
-  <h3>Tasks</h3>
-  <div class="row">
-    <input type="text" id="newTask" class="grow" placeholder="Add a task…" autocomplete="off">
-    <button id="addTaskBtn">Add</button>
+<!-- CHAT -->
+<div class="panel" id="panel-chat">
+<section class="card chat-card" id="chat">
+  <div class="row" style="justify-content:space-between">
+    <div><div class="eyebrow">Jarvis</div><div class="small muted" id="engineLabel">Local memory engine</div></div>
+    <button id="chatMute" class="small" aria-pressed="false">🔊 Voice on</button>
   </div>
-  <ul class="list" id="taskList"></ul>
+
+  <div class="engine" id="engineBox">
+    <div class="row">
+      <select id="modelSel" class="grow" aria-label="Model">
+        <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Fast · Qwen2.5 0.5B (~350MB)</option>
+        <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Balanced · Llama 3.2 1B (~700MB)</option>
+        <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Smarter · Qwen2.5 1.5B (~1GB)</option>
+      </select>
+      <button class="primary" id="loadBrainBtn">Load Brain</button>
+    </div>
+    <div class="progress" id="progressWrap" hidden><div class="progress-bar" id="progressBar"></div></div>
+    <div class="note" id="engineStatus">Checking this browser…</div>
+    <details id="engineSettings">
+      <summary>Engine Settings</summary>
+      <p class="note">Optional: connect a local Ollama or other OpenAI-compatible server instead of the in-browser model.</p>
+      <input type="text" id="remoteUrl" placeholder="http://localhost:11434/v1" autocomplete="off" style="margin-top:6px">
+      <input type="text" id="remoteModel" placeholder="Model name, e.g. llama3.2" autocomplete="off" style="margin-top:6px">
+      <input type="password" id="remoteKey" placeholder="API key (optional)" autocomplete="off" style="margin-top:6px">
+      <div class="row" style="margin-top:8px"><button id="useRemote">Use this server</button><button id="useLocal" class="ghost">Use local memory engine</button></div>
+      <div class="note" id="remoteStatus"></div>
+    </details>
+  </div>
+
+  <div class="messages" id="messages" aria-live="polite"></div>
+  <div class="composer row">
+    <input type="text" id="chatInput" class="grow" placeholder="Message Jarvis…" autocomplete="off">
+    <button class="primary" id="chatSend">Send</button>
+  </div>
 </section>
+</div>
 
-<!-- TESTER -->
-<section class="card" id="tester">
-  <h2>Custom AI Brain Tester</h2>
-  <p class="sub small">Type a command. The page runs the real forward pass of your trained network.</p>
-  <div class="row" style="margin-top:10px">
-    <input type="text" id="cmd" class="grow" placeholder='e.g. "what do I have left?"' autocomplete="off">
-    <button class="primary" id="runCmd">Run</button>
-  </div>
-  <div class="row small" style="margin-top:8px" id="examples">
-    <button class="small ghost" data-ex="add finish aerospace lab">add finish aerospace lab</button>
-    <button class="small ghost" data-ex="done with physics homework">done with physics homework</button>
-    <button class="small ghost" data-ex="what do I have left?">what do I have left?</button>
-    <button class="small ghost" data-ex="define locked in">define locked in</button>
-    <button class="small ghost" data-ex="what does delta-v mean">what does delta-v mean</button>
-    <button class="small ghost" data-ex="connotation of stubborn">connotation of stubborn</button>
-  </div>
-  <div class="result" id="cmdResult" hidden></div>
-</section>
 
-<!-- TEACH -->
-<section class="card" id="teach">
-  <h2>Teach Jarvis</h2>
-  <p class="sub small">Tell it what's true and what's not. Every correction retrains the network in your browser with real backpropagation.</p>
-
-  <h3>Teach a phrase</h3>
-  <input type="text" id="teachPhrase" placeholder="Phrase, e.g. yo what's the move" autocomplete="off">
+<!-- MEMORY -->
+<div class="panel" id="panel-memory" hidden>
+<section class="card" id="memory">
+  <h2>Memory</h2>
+  <p class="sub small">Everything Jarvis remembers. Saved on this device.</p>
+  <input type="text" id="memText" placeholder="Statement, e.g. My favorite color is blue" autocomplete="off" style="margin-top:10px">
   <div class="row" style="margin-top:8px">
-    <select id="teachIntent" class="grow" aria-label="Intent"></select>
-    <button id="addPhraseBtn">Add phrase</button>
+    <button class="good grow" id="memTrue">True</button>
+    <button class="bad grow" id="memFalse">False</button>
+    <button class="grow" id="memNote">Note</button>
   </div>
+  <input type="text" id="memSearch" placeholder="Search memories…" autocomplete="off" style="margin-top:10px">
+  <ul class="list" id="memList"></ul>
   <div class="row" style="margin-top:8px">
-    <input type="text" id="customPhrase" class="grow" placeholder="Custom phrase" autocomplete="off">
-    <input type="text" id="customReply" class="grow" placeholder="Jarvis should reply…" autocomplete="off">
+    <button id="memExport" class="small">Export Memory JSON</button>
+    <label class="btn small" for="memImport" style="display:inline-flex;align-items:center">Import Memory JSON</label>
+    <input type="file" id="memImport" accept="application/json,.json" hidden>
   </div>
-  <div class="row" style="margin-top:8px"><button id="addCustomBtn">Add custom reply</button></div>
-
-  <h3>Your lessons</h3>
-  <ul class="list" id="lessonList"></ul>
-
-  <h3>Train</h3>
-  <div class="row">
-    <button class="primary grow" id="trainBtn">Train Brain</button>
-    <button id="downloadBtn">Download Updated Weights</button>
-    <button id="resetBtn" class="ghost">Reset to Base Weights</button>
-  </div>
-  <div class="note" id="trainStatus">Not trained on your lessons yet.</div>
-  <canvas id="lossChart" width="700" height="120" aria-label="Training loss"></canvas>
+  <div class="note" id="memStatus"></div>
 </section>
 
 <!-- DICTIONARY -->
@@ -252,7 +247,92 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
   <ul class="list" id="factList"></ul>
 </section>
 
-<!-- PARTS -->
+</div>
+
+<!-- EXTENSIONS -->
+<div class="panel" id="panel-extensions" hidden>
+<h2 style="margin:14px 4px 0">Extension #1: Bedroom Door</h2>
+<!-- SIM -->
+<section class="card" id="sim">
+  <h2>Live Door Simulator</h2>
+  <p class="sub small">Pick who opens the door. Jarvis only talks to Jerimiah.</p>
+  <div class="seg" id="who" style="margin-top:10px">
+    <button data-who="Jerimiah" class="on">Jerimiah</button>
+    <button data-who="Dad">Dad</button>
+    <button data-who="Sister">Sister</button>
+  </div>
+  <div class="door" id="door"><div class="leaf"></div><div><b id="doorState">Door closed</b><div class="small muted" id="doorWho">Waiting…</div></div></div>
+  <div class="row">
+    <button class="primary grow" id="openDoor">Open Door</button>
+    <button id="muteBtn" aria-pressed="false">🔊 Sound on</button>
+  </div>
+  <div class="pipeline" id="pipeline">
+    <div class="stage" data-i="0"><div class="n">STAGE 1</div><div class="t">Reed Switch</div><div class="s">idle</div></div>
+    <div class="stage" data-i="1"><div class="n">STAGE 2</div><div class="t">Face Check</div><div class="s">idle</div></div>
+    <div class="stage" data-i="2"><div class="n">STAGE 3</div><div class="t">Custom Neural Net</div><div class="s">idle</div></div>
+    <div class="stage" data-i="3"><div class="n">STAGE 4</div><div class="t">Voice Briefing</div><div class="s">idle</div></div>
+  </div>
+  <div class="transcript" id="transcript"><span class="muted">The spoken briefing will appear here.</span></div>
+
+  <h3>Tasks</h3>
+  <div class="row">
+    <input type="text" id="newTask" class="grow" placeholder="Add a task…" autocomplete="off">
+    <button id="addTaskBtn">Add</button>
+  </div>
+  <ul class="list" id="taskList"></ul>
+</section>
+
+<!-- TESTER -->
+<section class="card" id="tester" hidden>
+  <h2>Custom AI Brain Tester</h2>
+  <p class="sub small">Type a command. The page runs the real forward pass of your trained network.</p>
+  <div class="row" style="margin-top:10px">
+    <input type="text" id="cmd" class="grow" placeholder='e.g. "what do I have left?"' autocomplete="off">
+    <button class="primary" id="runCmd">Run</button>
+  </div>
+  <div class="row small" style="margin-top:8px" id="examples">
+    <button class="small ghost" data-ex="add finish aerospace lab">add finish aerospace lab</button>
+    <button class="small ghost" data-ex="done with physics homework">done with physics homework</button>
+    <button class="small ghost" data-ex="what do I have left?">what do I have left?</button>
+    <button class="small ghost" data-ex="define locked in">define locked in</button>
+    <button class="small ghost" data-ex="what does delta-v mean">what does delta-v mean</button>
+    <button class="small ghost" data-ex="connotation of stubborn">connotation of stubborn</button>
+  </div>
+  <div class="result" id="cmdResult" hidden></div>
+</section>
+
+<!-- TEACH -->
+<section class="card" id="teach" hidden>
+  <h2>Teach Jarvis</h2>
+  <p class="sub small">Tell it what's true and what's not. Every correction retrains the network in your browser with real backpropagation.</p>
+
+  <h3>Teach a phrase</h3>
+  <input type="text" id="teachPhrase" placeholder="Phrase, e.g. yo what's the move" autocomplete="off">
+  <div class="row" style="margin-top:8px">
+    <select id="teachIntent" class="grow" aria-label="Intent"></select>
+    <button id="addPhraseBtn">Add phrase</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <input type="text" id="customPhrase" class="grow" placeholder="Custom phrase" autocomplete="off">
+    <input type="text" id="customReply" class="grow" placeholder="Jarvis should reply…" autocomplete="off">
+  </div>
+  <div class="row" style="margin-top:8px"><button id="addCustomBtn">Add custom reply</button></div>
+
+  <h3>Your lessons</h3>
+  <ul class="list" id="lessonList"></ul>
+
+  <h3>Train</h3>
+  <div class="row">
+    <button class="primary grow" id="trainBtn">Train Brain</button>
+    <button id="downloadBtn">Download Updated Weights</button>
+    <button id="resetBtn" class="ghost">Reset to Base Weights</button>
+  </div>
+  <div class="note" id="trainStatus">Not trained on your lessons yet.</div>
+  <canvas id="lossChart" width="700" height="120" aria-label="Training loss"></canvas>
+</section>
+
+
+<h2 style="margin:18px 4px 0">Build Hub</h2>
 <section class="card" id="parts">
   <h2>Parts &amp; Budget</h2>
   <div class="seg" id="tier" style="margin-top:10px">
@@ -272,7 +352,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
   <div class="guides" id="guides"></div>
 </section>
 
-<footer>Door Jarvis · trained from scratch · runs locally in your browser</footer>
+</div>
+
+<footer>Jarvis · runs in your browser</footer>
 </div>
 
 <script>
@@ -1061,11 +1143,284 @@ const GUIDES = [
 ];
 $("guides").innerHTML = GUIDES.map(([f, t]) => '<a href="https://github.com/jerimiah82/door-jarvis/blob/main/team/' + f + '" target="_blank" rel="noopener"><span>' + f.slice(0,2) + '</span>' + esc(t) + '</a>').join("");
 
+
+/* ---------------- Durable memory ---------------- */
+let memories = LS.get("dj_memories", null);
+if (!Array.isArray(memories)) {
+  memories = [];
+  (facts || []).forEach(f => memories.push({id: "f" + Math.random().toString(36).slice(2, 9), text: f.text, kind: f.truth ? "true" : "false", source: "facts", at: Date.now()}));
+  LS.set("dj_memories", memories);
+}
+function saveMemories(){ LS.set("dj_memories", memories); }
+const memNorm = (s) => String(s).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+function addMemory(text, kind, source){
+  text = String(text || "").trim().replace(/\s+/g, " ");
+  if (!text) return null;
+  const k = memNorm(text);
+  const ex = memories.find(m => memNorm(m.text) === k);
+  if (ex){ ex.kind = kind; ex.at = Date.now(); saveMemories(); renderMemories(); return ex; }
+  const m = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, kind, source: source || "manual", at: Date.now()};
+  memories.push(m); saveMemories(); renderMemories(); return m;
+}
+const KIND_LABEL = {true: "TRUE", false: "FALSE", note: "NOTE", correction: "CORRECTION"};
+function renderMemories(){
+  const ul = $("memList"); if (!ul) return;
+  const q = memNorm($("memSearch").value || "");
+  const list = memories.filter(m => !q || memNorm(m.text).includes(q)).slice().reverse();
+  ul.innerHTML = "";
+  if (!list.length){ ul.innerHTML = '<li class="muted">' + (memories.length ? "No memories match." : "No memories yet.") + '</li>'; return; }
+  list.forEach(m => {
+    const li = document.createElement("li");
+    const cls = m.kind === "true" ? "true" : m.kind === "false" ? "false" : "learned";
+    li.innerHTML = '<span class="pill ' + cls + '">' + (KIND_LABEL[m.kind] || "NOTE") + '</span><span class="txt">' + esc(m.text) + '</span><button class="small ghost" aria-label="Delete">✕</button>';
+    li.querySelector("button").onclick = () => { memories = memories.filter(x => x.id !== m.id); saveMemories(); renderMemories(); };
+    ul.appendChild(li);
+  });
+}
+function memoryFromInput(kind){
+  const t = $("memText").value.trim(); if (!t) return;
+  addMemory(t, kind, "manual"); $("memText").value = "";
+  $("memStatus").textContent = "Saved.";
+}
+$("memTrue").onclick = () => memoryFromInput("true");
+$("memFalse").onclick = () => memoryFromInput("false");
+$("memNote").onclick = () => memoryFromInput("note");
+$("memText").onkeydown = (e) => { if (e.key === "Enter") memoryFromInput("note"); };
+$("memSearch").oninput = renderMemories;
+$("memExport").onclick = () => {
+  const blob = new Blob([JSON.stringify({memories, dictionary: {custom: customDict, auto_learned: learnedDict}}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jarvis_memory.json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("memImport").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0]; if (!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    const incoming = Array.isArray(data) ? data : (data.memories || []);
+    let n = 0;
+    incoming.forEach(m => { if (m && m.text){ addMemory(m.text, ["true","false","note","correction"].includes(m.kind) ? m.kind : "note", "import"); n++; } });
+    if (data && data.dictionary){
+      (data.dictionary.custom || []).forEach(d => { if (d && d.term && !customDict.some(x => termKey(x.term) === termKey(d.term))) customDict.push(d); });
+      (data.dictionary.auto_learned || []).forEach(d => { if (d && d.term && !learnedDict.some(x => termKey(x.term) === termKey(d.term))) learnedDict.push(d); });
+      saveDict(); updateDictStatus(); renderDict();
+    }
+    $("memStatus").innerHTML = '<span class="ok">Imported ' + n + ' memories.</span>';
+  }catch(err){ $("memStatus").innerHTML = '<span class="err">That file could not be read as memory JSON.</span>'; }
+  e.target.value = "";
+};
+
+// Keep the old True/False facts list in sync with memory.
+const _setFact = setFact;
+setFact = function(text, truth){
+  _setFact(text, truth);
+  const t = String(text).trim().replace(/^(is|are)\s+/i, "").replace(/\?+$/, "").replace(/\s+(is\s+)?(true|false)$/i, "");
+  if (t) addMemory(t, truth ? "true" : "false", "facts");
+};
+
+/* ---------------- Chat ---------------- */
+let chatHistory = [];
+let chatMuted = LS.get("dj_chat_muted", false);
+function renderChatMute(){ const b = $("chatMute"); b.textContent = chatMuted ? "🔇 Voice off" : "🔊 Voice on"; b.setAttribute("aria-pressed", String(!chatMuted)); }
+$("chatMute").onclick = () => { chatMuted = !chatMuted; LS.set("dj_chat_muted", chatMuted); renderChatMute(); if (chatMuted && window.speechSynthesis) speechSynthesis.cancel(); };
+function speakChat(text){
+  if (chatMuted || !text || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.98; speechSynthesis.speak(u); }catch(e){}
+}
+
+function buildSystemPrompt(){
+  const lines = ["Answer directly and concisely using the memories below."];
+  const groups = [["true", "True"], ["false", "False"], ["correction", "Corrections"], ["note", "Notes"]];
+  const any = memories.length > 0;
+  lines.push("Memories:" + (any ? "" : " (none yet)"));
+  groups.forEach(([k, label]) => { const items = memories.filter(m => m.kind === k); if (items.length){ lines.push(label + ":"); items.forEach(m => lines.push("- " + m.text)); } });
+  const open = openTasks();
+  lines.push("Open tasks:" + (open.length ? "" : " (none)"));
+  open.forEach(t => lines.push("- " + t.text + " (" + t.priority + " priority)"));
+  return lines.join("\n");
+}
+
+function addBubble(role, text, opts){
+  opts = opts || {};
+  const wrap = document.createElement("div");
+  wrap.className = "msg " + role;
+  const body = document.createElement("div"); body.className = "bubble"; body.textContent = text;
+  wrap.appendChild(body);
+  if (opts.saved){ const p = document.createElement("span"); p.className = "badge saved"; p.textContent = "Saved to memory"; wrap.appendChild(p); }
+  if (opts.meta){ const p = document.createElement("div"); p.className = "small muted meta"; p.textContent = opts.meta; wrap.appendChild(p); }
+  $("messages").appendChild(wrap);
+  wrap.scrollIntoView({block: "end", behavior: "smooth"});
+  return {wrap, body};
+}
+function addReplyActions(bubble, userText, replyText){
+  const box = document.createElement("div"); box.className = "reply-actions";
+  box.innerHTML = '<button class="small good">True</button><button class="small bad">Not True / Correct</button><button class="small">Save to Memory</button>' +
+    '<div class="correct-row" hidden><input type="text" placeholder="What is correct?" autocomplete="off"><button class="small primary">Save correction</button></div><div class="small muted fb"></div>';
+  const [bTrue, bNot, bSave] = box.querySelectorAll("button");
+  const row = box.querySelector(".correct-row"); const fb = box.querySelector(".fb");
+  bTrue.onclick = () => { addMemory(replyText, "true", "confirmed"); fb.innerHTML = '<span class="ok">Saved to memory as true.</span>'; };
+  bSave.onclick = () => { addMemory(replyText, "note", "saved"); fb.innerHTML = '<span class="ok">Saved to memory.</span>'; };
+  bNot.onclick = () => { row.hidden = false; row.querySelector("input").focus(); };
+  const save = () => {
+    const t = row.querySelector("input").value.trim(); if (!t) return;
+    addMemory("When asked \"" + userText + "\", the correct answer is: " + t, "correction", "correction");
+    row.hidden = true; fb.innerHTML = '<span class="ok">Correction saved to memory.</span>';
+  };
+  row.querySelector("button").onclick = save;
+  row.querySelector("input").onkeydown = (e) => { if (e.key === "Enter") save(); };
+  bubble.wrap.appendChild(box);
+}
+
+function memoryTrigger(text){
+  let m = text.match(/^(?:please\s+)?remember(?:\s+that|:)\s+(.+)$/i);
+  if (m) return {text: m[1].trim(), kind: "true"};
+  m = text.match(/^actually[,:]?\s+(.+)$/i);
+  if (m) return {text: m[1].trim(), kind: "correction"};
+  return null;
+}
+
+const STOP = new Set("a an the is are was were be do does did what whats who whom which my your me i you it its of to in on for and or that this tell know about please jarvis".split(" "));
+function memoryAnswer(text){
+  const words = memNorm(text).split(" ").filter(w => w && !STOP.has(w));
+  if (!words.length || !memories.length) return null;
+  let best = null, bestScore = 0;
+  memories.forEach(m => {
+    const mw = new Set(memNorm(m.text).split(" "));
+    const hit = words.filter(w => mw.has(w)).length;
+    const score = hit / words.length;
+    // best match wins; ties go to the newest memory, so a later correction overrides an older fact
+    if (hit >= 1 && (score > bestScore + 1e-9 || (Math.abs(score - bestScore) < 1e-9 && best && (m.at || 0) >= (best.at || 0)))){ best = m; bestScore = score; }
+  });
+  if (!best || bestScore < 0.5) return null;
+  if (best.kind === "false") return "From memory: \"" + best.text + "\" is marked false.";
+  if (best.kind === "true") return "From memory: " + best.text;
+  return "From memory: " + best.text;
+}
+
+async function localEngineReply(text){
+  const mem = memoryAnswer(text);
+  const r = respond(text);
+  if (r.kind === "lookup_online"){
+    let learned = null;
+    try { learned = await lookupOnline(r.term); } catch(e){}
+    if (learned){ rememberLearned(learned); return {text: describeEntry(learned, []), meta: "Learned from web & saved to memory"}; }
+    if (mem) return {text: mem};
+    return {text: "I don't have \"" + r.term + "\" in memory yet."};
+  }
+  if (r.kind === "dict" || r.kind === "custom" || r.kind === "fact") return {text: r.speech};
+  if (mem && (r.intent.label === "unknown" || /\?$/.test(text.trim()) || /^(what|who|where|when|which|is|are|do|does)\b/i.test(text.trim()))) return {text: mem};
+  if (r.intent.label === "unknown") return {text: mem || "I don't have that in memory yet. Say \"remember that ...\" to save it."};
+  return {text: r.speech};
+}
+
+/* engines */
+let llm = null, llmModel = null, llmLoading = false;
+let remote = LS.get("dj_remote", null);
+const hasGPU = !!navigator.gpu;
+function setEngineStatus(html){ $("engineStatus").innerHTML = html; }
+function setProgress(p){
+  const w = $("progressWrap"); w.hidden = false;
+  $("progressBar").style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + "%";
+}
+function updateEngineLabel(){
+  $("engineLabel").textContent = llm ? "In-browser model · " + llmModel : remote && remote.url ? "Connected server · " + (remote.model || remote.url) : "Local memory engine";
+}
+function initEngineUI(){
+  const saved = LS.get("dj_model", null); if (saved) $("modelSel").value = saved;
+  if (remote){ $("remoteUrl").value = remote.url || ""; $("remoteModel").value = remote.model || ""; $("remoteKey").value = remote.key || ""; }
+  if (hasGPU) setEngineStatus("In-browser model ready to load. It downloads once, then stays cached on this device.");
+  else setEngineStatus('<span class="err">This browser does not support WebGPU, so the in-browser model cannot run here.</span> You can connect a local server in Engine Settings, or keep chatting with memory, the dictionary, and tasks.');
+  updateEngineLabel();
+}
+$("modelSel").onchange = () => LS.set("dj_model", $("modelSel").value);
+$("loadBrainBtn").onclick = async () => {
+  if (llmLoading) return;
+  if (!navigator.gpu){ setEngineStatus('<span class="err">This browser does not support WebGPU, so the in-browser model cannot run here.</span> You can connect a local server in Engine Settings, or keep chatting with memory, the dictionary, and tasks.'); return; }
+  const model = $("modelSel").value;
+  llmLoading = true; $("loadBrainBtn").disabled = true; setProgress(0);
+  setEngineStatus("Loading " + model + "…");
+  try{
+    const webllm = await import("https://esm.run/@mlc-ai/web-llm");
+    llm = await webllm.CreateMLCEngine(model, { initProgressCallback: (r) => { setProgress(r.progress || 0); if (r.text) setEngineStatus(esc(r.text)); } });
+    llmModel = model; remote = null; LS.del("dj_remote");
+    setProgress(1); setEngineStatus('<span class="ok">Brain loaded: ' + esc(model) + '</span>');
+  }catch(e){
+    llm = null; llmModel = null;
+    setEngineStatus('<span class="err">Could not load the model: ' + esc(e && e.message ? e.message : String(e)) + '.</span> Chat still works with memory, the dictionary, and tasks.');
+  }
+  llmLoading = false; $("loadBrainBtn").disabled = false; updateEngineLabel();
+};
+$("useRemote").onclick = () => {
+  const url = $("remoteUrl").value.trim().replace(/\/+$/, "");
+  if (!url){ $("remoteStatus").textContent = "Enter the server URL first."; return; }
+  remote = {url, model: $("remoteModel").value.trim(), key: $("remoteKey").value.trim()};
+  LS.set("dj_remote", remote); llm = null; llmModel = null;
+  $("remoteStatus").innerHTML = '<span class="ok">Using ' + esc(url) + '</span>'; updateEngineLabel();
+};
+$("useLocal").onclick = () => { remote = null; LS.del("dj_remote"); $("remoteStatus").textContent = "Using the local memory engine."; updateEngineLabel(); };
+
+async function remoteReply(messages){
+  const headers = {"Content-Type": "application/json"};
+  if (remote.key) headers.Authorization = "Bearer " + remote.key;
+  const base = remote.url.replace(/\/+$/, "");
+  const url = /\/v1$/.test(base) ? base + "/chat/completions" : base + "/v1/chat/completions";
+  const res = await fetch(url, {method: "POST", headers, body: JSON.stringify({model: remote.model || "default", messages, stream: false})});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
+}
+async function llmReply(messages){
+  const res = await llm.chat.completions.create({messages, temperature: 0.6, max_tokens: 400});
+  return (res.choices && res.choices[0] && res.choices[0].message && res.choices[0].message.content || "").trim();
+}
+
+let chatBusy = false;
+async function sendChat(){
+  const input = $("chatInput"); const text = input.value.trim();
+  if (!text || chatBusy) return;
+  input.value = ""; chatBusy = true; $("chatSend").disabled = true;
+  const trig = memoryTrigger(text);
+  addBubble("user", text, {saved: !!trig});
+  if (trig) addMemory(trig.text, trig.kind, "chat");
+  const pending = addBubble("jarvis", "…");
+  let reply = "", meta = "";
+  try{
+    if (llm || (remote && remote.url)){
+      const messages = [{role: "system", content: buildSystemPrompt()}].concat(chatHistory.slice(-10), [{role: "user", content: text}]);
+      try{
+        reply = llm ? await llmReply(messages) : await remoteReply(messages);
+        meta = llm ? "in-browser model" : "connected server";
+      }catch(e){
+        const fb = await localEngineReply(text);
+        reply = fb.text; meta = "server unavailable, answered from local memory";
+      }
+    } else {
+      const fb = await localEngineReply(text);
+      reply = fb.text; meta = fb.meta || "";
+    }
+  }catch(e){ reply = "Something went wrong answering that."; }
+  if (!reply) reply = "…";
+  if (trig && !llm && !(remote && remote.url)) reply = "Saved to memory: " + trig.text;
+  pending.body.textContent = reply;
+  if (trig){ const p = document.createElement("span"); p.className = "badge saved"; p.textContent = "Saved to memory"; pending.wrap.appendChild(p); }
+  if (meta){ const m = document.createElement("div"); m.className = "small muted meta"; m.textContent = meta; pending.wrap.appendChild(m); }
+  addReplyActions(pending, text, reply);
+  chatHistory.push({role: "user", content: text}, {role: "assistant", content: reply});
+  speakChat(reply);
+  chatBusy = false; $("chatSend").disabled = false; input.focus();
+}
+$("chatSend").onclick = sendChat;
+$("chatInput").onkeydown = (e) => { if (e.key === "Enter") sendChat(); };
+
+/* ---------------- Top-level tabs ---------------- */
+function showPanel(name){
+  ["chat", "memory", "extensions"].forEach(p => { $("panel-" + p).hidden = p !== name; });
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.panel === name));
+  window.scrollTo({top: 0});
+}
+
 /* ---------------- Tabs ---------------- */
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  $(b.dataset.go).scrollIntoView({behavior:"smooth", block:"start"});
-});
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showPanel(b.dataset.panel));
+showPanel("chat");
 
 /* ---------------- Init ---------------- */
 renderMute(); renderTasks(); renderLessons(); renderFacts(); renderParts(); renderRoad();
@@ -1082,6 +1437,7 @@ $("bulkImport").onclick = () => {
   if (out.length) $("bulkText").value = "";
 };
 loadPack();
+renderMemories(); renderChatMute(); initEngineUI();
 window.DoorJarvis = { tokenize, classifyIntent, classifyPriority, chooseGreeting, get brain(){ return brain; }, get loaded(){ return brainLoaded; } };
 })();
 </script>
